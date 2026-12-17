@@ -6,6 +6,8 @@
 <title>Rafael Prates, desenvolvedor</title>
 <meta name="description" content="Pergunte sobre os projetos de Rafael Prates, estudante de Engenharia de Computação que constrói sistemas com IA em que a decisão fica com uma pessoa.">
 <meta name="theme-color" content="#f4f5f2">
+<link rel="alternate" hreflang="pt-BR" href="https://rafaelmtprates.github.io/">
+<link rel="alternate" hreflang="en" href="https://rafaelmtprates.github.io/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Geist:wght@400..700&amp;display=swap" rel="stylesheet">
@@ -92,6 +94,8 @@
   .enviando .enviar { transform: scale(.86); }
   .enviando .digitado { opacity: 0; transform: translateY(-.5rem); transition: opacity .12s, transform .12s; }
   .topo-acoes { display: flex; align-items: center; gap: .4rem; }
+  .idioma { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; min-height: 2.5rem; border-radius: 999px; font-size: .9375rem; font-weight: 600; text-decoration: none; }
+  @media (hover: hover) { .idioma:hover { background: var(--suave); } }
   .nova-conversa { display: none; }
   .js .conversa .nova-conversa { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .9rem; border-radius: 999px; font-size: .9375rem; font-weight: 600; text-decoration: none; }
   @media (hover: hover) { .js .conversa .nova-conversa:hover { background: var(--suave); } }
@@ -279,6 +283,10 @@
     .ilustra { gap: 1.5rem; }
     .fatos, .medidas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .janela { padding: 1.1rem 1rem 1.2rem; }
+    .marca { white-space: nowrap; }
+    .topo-acoes { gap: .2rem; }
+    .idioma { min-width: 2.25rem; }
+    .js .conversa .nova-conversa { padding: 0 .35rem; font-size: .875rem; white-space: nowrap; }
     .contas { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
     .buscas li { grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; }
     .buscas b { grid-column: 1 / -1; }
@@ -317,13 +325,14 @@
     .resposta { break-inside: avoid-page; }
     .tr i, .fluxo .pessoa::before, .pergunta span, mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   }
+  @media (max-width: 22rem) { .js .conversa .marca { font-size: 0; } }
 </style>
 </head>
 <body>
 
 <header class="topo">
   <a class="marca" href="#inicio"><span class="rp" aria-hidden="true">RP</span>Rafael Prates</a>
-  <span class="topo-acoes"><a class="nova-conversa" href="#inicio">Nova conversa</a><a class="botao vazado" href="https://www.linkedin.com/in/rafael-prates-76b1a4367/">LinkedIn</a></span>
+  <span class="topo-acoes"><a class="idioma" href="en/index.html" lang="en" hreflang="en" aria-label="English version">EN</a><a class="nova-conversa" href="#inicio">Nova conversa</a><a class="botao vazado" href="https://www.linkedin.com/in/rafael-prates-76b1a4367/">LinkedIn</a></span>
 </header>
 
 <main>
@@ -532,6 +541,8 @@
   const celular = matchMedia('(max-width: 46rem)');
   const corpo = d.body, area = $('.area'), topo = $('.topo'), doca = $('.perguntas');
   const respostas = $$('.resposta'), chips = $$('.chips .chip'), caixa = $('.digitado'), enviar = $('.enviar');
+  // Troca de idioma na mesma resposta em que a pessoa está.
+  $('.idioma').addEventListener('click', e => { e.currentTarget.hash = location.hash; });
   const dorme = ms => new Promise(r => setTimeout(r, ms));
   const compositor = $('.compositor'), fila = $('.chips'), aviso = $('.aviso');
   let vez = 0, escrita = 0, seguindo = true, alvo = null, rolando = false, partida = null, carregou = false;
