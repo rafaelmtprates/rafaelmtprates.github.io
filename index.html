@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rafael Prates, desenvolvedor</title>
+<meta name="description" content="Pergunte sobre os projetos de Rafael Prates, estudante de Engenharia de Computação que constrói sistemas com IA em que a decisão fica com uma pessoa.">
+<meta name="theme-color" content="#f4f5f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Geist:wght@400..700&amp;display=swap" rel="stylesheet">
+<script>document.documentElement.className = 'js';</script>
+<style>
+  :root {
+    --fundo: #f4f5f2; --cartao: #ffffff; --tinta: #0f1613; --apoio: #56615b; --linha: #dce0db; --suave: #e8ebe6;
+    --verde: #2fd67b; --verde-suave: #c8f4db; --cinza: #c3c9c4;
+    --titulo: "Bricolage Grotesque", "Segoe UI Variable Display", "Avenir Next", system-ui, sans-serif;
+    --texto: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --borda: clamp(1.25rem, 4vw, 3rem);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--fundo); color: var(--tinta); font: 400 1.0625rem/1.6 var(--texto); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; }
+  h1, h3, h4 { font-family: var(--titulo); }
+  a { color: inherit; text-underline-offset: .22em; text-decoration-color: var(--verde); text-decoration-thickness: 2px; }
+  button { font: inherit; color: inherit; }
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+  mark { padding: 0 .06em; color: inherit; background: linear-gradient(transparent 56%, var(--verde) 56% 93%, transparent 93%); }
+
+  .botao { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.5rem; border: 1.5px solid var(--tinta); border-radius: 999px; background: var(--tinta); color: #fff; font: 600 1rem var(--texto); text-decoration: none; cursor: pointer; transition: transform .15s; }
+  @media (hover: hover) { .botao:hover { transform: translateY(-2px); } }
+  .botao.vazado { background: transparent; color: var(--tinta); }
+  .botao.verde { border-color: var(--verde); background: var(--verde); color: var(--tinta); }
+
+  /* Topo */
+  .topo { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem var(--borda) 1.4rem; background: linear-gradient(var(--fundo) 62%, rgba(244, 245, 242, 0)); }
+  .marca { display: inline-flex; align-items: center; gap: .7rem; font: 700 1.0625rem var(--titulo); letter-spacing: -.01em; text-decoration: none; }
+  .rp { position: relative; flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--tinta); color: #fff; font: 700 .8125rem var(--titulo); letter-spacing: .02em; }
+  .rp::after { content: ""; position: absolute; right: -.08rem; bottom: -.04rem; width: .62rem; height: .62rem; border: 2px solid var(--fundo); border-radius: 50%; background: var(--verde); }
+  .topo .botao { min-height: 2.5rem; padding: 0 1.1rem; font-size: .9375rem; }
+
+  /* Prévia sem scripts: mostra tudo em sequência, com aviso */
+  .previa { margin: .5rem var(--borda) 0; padding: .9rem 1.1rem; border-radius: 1rem; background: var(--verde-suave); font-size: .9375rem; line-height: 1.45; }
+  .js .previa { display: none; }
+  html:not(.js) .aviso { display: none; }
+  .resposta { scroll-margin-top: 4.5rem; }
+
+  /* Início */
+  .abertura { padding: clamp(2rem, 8vh, 5rem) var(--borda) 0; text-align: center; }
+  .oi { margin-bottom: 1rem; font-size: 1.1875rem; font-weight: 600; color: var(--apoio); }
+  h1 { max-width: 16.5em; margin-inline: auto; font-size: clamp(2.2rem, 5vw, 3.9rem); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+  .lide { max-width: 37rem; margin: 1.6rem auto 0; font-size: 1.1875rem; line-height: 1.55; color: var(--apoio); }
+
+  /* Perguntas prontas */
+  .perguntas { padding: 2.6rem var(--borda) 3rem; text-align: center; }
+  .rotulo { margin-bottom: 1.1rem; font-weight: 600; }
+  .chips, .seguir { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .chips { justify-content: center; }
+  .chip { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.25rem; border: 1.5px solid var(--tinta); border-radius: 999px; background: var(--cartao); font-weight: 600; white-space: nowrap; text-decoration: none; transition: transform .15s, background .15s; }
+  @media (hover: hover) { .chip:hover { transform: translateY(-2px); background: var(--verde); } }
+  .chip[aria-current] { background: var(--tinta); color: #fff; }
+  .seguir .chip { padding-block: .6rem; line-height: 1.3; white-space: normal; border-radius: 1.5rem; }
+  .aviso { margin-top: 1.4rem; font-size: .875rem; color: var(--apoio); }
+  .js .conversa .abertura { display: none; }
+  .js .conversa .perguntas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; padding: 2rem var(--borda) .8rem; background: linear-gradient(rgba(244, 245, 242, 0), var(--fundo) 1.8rem); }
+  .js .conversa .rotulo { display: none; }
+  .js .conversa .chip { min-height: 2.6rem; padding: 0 1.05rem; font-size: .9375rem; }
+  .js .conversa .aviso { margin-top: .6rem; font-size: .8125rem; }
+  .js .rotulo { display: none; }
+  .abertura { transition: opacity .32s ease, transform .32s ease; }
+  .saindo .abertura { opacity: 0; transform: translateY(-1.4rem); }
+  .chips.chama .chip { animation: chama .45s ease; }
+  @keyframes chama { 40% { transform: translateY(-5px); background: var(--verde); } }
+
+  /* Caixa de mensagem: mostra a pergunta escolhida sendo escrita. Não aceita texto livre. */
+  .compositor { display: none; }
+  .js .compositor { display: flex; align-items: center; gap: .6rem; width: min(40rem, 100%); min-height: 3.6rem; margin: 0 auto 1.2rem; padding: .45rem .5rem .45rem 1.35rem; border: 1.5px solid var(--tinta); border-radius: 1.8rem; background: var(--cartao); text-align: left; box-shadow: 0 20px 40px -30px rgba(15, 22, 19, .55); }
+  .js .conversa .compositor { min-height: 3.2rem; margin: 0 auto .7rem; }
+  .digitado { flex: 1; min-width: 0; font-weight: 500; line-height: 1.35; }
+  .digitado:empty::before { content: "Escolha uma pergunta"; font-weight: 400; color: var(--apoio); }
+  .escrevendo .digitado::after { content: ""; display: inline-block; width: 2px; height: 1.15em; margin-left: 2px; background: var(--tinta); vertical-align: -.2em; }
+  .enviar { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 0; border-radius: 50%; background: var(--suave); color: var(--apoio); transition: background .2s, color .2s, transform .15s; }
+  .enviar svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .enviar .parar { display: none; width: .8rem; height: .8rem; border-radius: 2px; background: currentColor; }
+  .escrevendo .enviar, .respondendo .enviar { background: var(--tinta); color: #fff; }
+  .respondendo .enviar { cursor: pointer; }
+  .respondendo .enviar svg { display: none; }
+  .respondendo .enviar .parar { display: block; }
+  .enviando .enviar { transform: scale(.86); }
+  .enviando .digitado { opacity: 0; transform: translateY(-.5rem); transition: opacity .12s, transform .12s; }
+  .topo-acoes { display: flex; align-items: center; gap: .4rem; }
+  .nova-conversa { display: none; }
+  .js .conversa .nova-conversa { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .9rem; border-radius: 999px; font-size: .9375rem; font-weight: 600; text-decoration: none; }
+  @media (hover: hover) { .js .conversa .nova-conversa:hover { background: var(--suave); } }
+
+  /* Conversa */
+  .area { width: min(60rem, 100%); margin-inline: auto; padding: 0 var(--borda); }
+  .js .conversa .area { padding-bottom: 14.5rem; }
+  .resposta { padding-block: 2.5rem; border-top: 1px solid var(--linha); }
+  .js .resposta { padding-block: .5rem 2rem; border-top: 0; }
+  .js .resposta.atual { min-height: calc(100dvh - 15rem); }
+  .nova .quem { animation: surge .45s .3s ease both; }
+  .pergunta { display: flex; justify-content: flex-end; margin-bottom: 2rem; font: 500 1.0625rem/1.4 var(--texto); }
+  .pergunta span { max-width: 88%; padding: .7rem 1.2rem; border-radius: 1.3rem 1.3rem .3rem 1.3rem; background: var(--tinta); color: #fff; }
+  .pergunta:focus { outline: none; }
+  .quem { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; font-weight: 600; }
+  .quem .rp { width: 1.9rem; height: 1.9rem; font-size: .6875rem; }
+  .pular { display: none; margin-left: auto; min-height: 2.75rem; padding: 0 .4rem; border: 0; background: none; color: var(--apoio); font-size: .9375rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .tocando .pular { display: inline-block; }
+  .fala > * + * { margin-top: 1.1rem; }
+  .fala > p, .fala > h3, .texto { max-width: 42rem; }
+  .texto > * + * { margin-top: .9rem; }
+  .forte { font: 600 clamp(1.35rem, 2.5vw, 1.8rem)/1.25 var(--titulo); letter-spacing: -.025em; text-wrap: balance; }
+  .fala h3 { padding-top: 1.4rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -.025em; }
+  .origem { font-size: .9375rem; font-weight: 500; color: var(--apoio); }
+
+  /* Efeito de conversa: pensando, digitando e gerando */
+  .espera { display: none !important; }
+  .pensando { width: fit-content; padding: .1rem 0 .9rem; font-weight: 500; color: transparent; background: linear-gradient(100deg, var(--cinza) 35%, var(--tinta) 50%, var(--cinza) 65%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; animation: brilho 1.3s linear infinite; }
+  .tocando .quem .rp::after { animation: vivo 1s ease-in-out infinite; }
+  @keyframes vivo { 50% { transform: scale(1.55); } }
+  .w { transition: opacity .35s ease; }
+  .w.o { opacity: 0; }
+  .cur::after { content: ""; display: inline-block; width: .45em; height: 1em; margin-left: .18em; border-radius: 2px; background: var(--verde); vertical-align: -.14em; }
+  .gerando { position: relative; }
+  .gerando > * { visibility: hidden; }
+  .gerando::before { content: ""; position: absolute; inset: 0; border-radius: 1.2rem; background: linear-gradient(100deg, var(--suave) 30%, #f8f9f7 50%, var(--suave) 70%) 0 0 / 220% 100%; animation: brilho 1.1s linear infinite; }
+  @keyframes brilho { to { background-position: -220% 0; } }
+  .surge { animation: surge .45s ease both; }
+  @keyframes surge { from { opacity: 0; transform: translateY(.6rem); } }
+
+  /* Cartões de projeto */
+  .cartoes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+  .cartao { grid-column: span 2; display: flex; flex-direction: column; padding: 1.3rem 1.3rem 0; border: 1px solid var(--linha); border-radius: 1.4rem; overflow: hidden; background: var(--cartao); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .cartao:nth-child(-n+2) { grid-column: span 3; }
+  @media (hover: hover) { .cartao:hover { transform: translateY(-4px); box-shadow: 0 26px 40px -30px rgba(15, 22, 19, .5); } }
+  .tipo { font-size: .875rem; font-weight: 500; color: var(--apoio); }
+  .titulo { margin: .25rem 0 1.2rem; font: 700 1.35rem/1.15 var(--titulo); letter-spacing: -.025em; text-wrap: balance; }
+  .painel { display: flex; height: 15rem; padding: 1.5rem 1.6rem 0; border: 1px solid var(--linha); border-radius: 1.4rem; overflow: hidden; background: var(--suave); }
+  .painel.escura { border-color: var(--tinta); background: var(--tinta); color: #fff; }
+  .cartao .painel { height: 11.5rem; margin: auto -1.3rem 0; padding: 1.2rem 1.5rem 0; border-width: 1px 0 0; border-radius: 0; }
+  .cena { display: flex; flex-direction: column; width: min(100%, 21rem); margin: auto auto -1px; font-size: .9375rem; line-height: 1.3; }
+  .balao { align-self: flex-end; margin-bottom: .7rem; padding: .5rem .85rem; border-radius: 1rem 1rem .2rem 1rem; background: #fff; color: var(--tinta); font-weight: 500; }
+  .escura .balao { background: rgba(255, 255, 255, .14); color: #fff; }
+  .papel, .tabela, .envelope { box-shadow: 0 -18px 40px -22px rgba(15, 22, 19, .3); }
+  .papel { display: block; padding: 1rem 1rem 1.2rem; border-radius: .8rem .8rem 0 0; background: #fff; color: var(--tinta); }
+  .papel i { display: block; height: .55rem; margin-bottom: .5rem; border-radius: 3px; background: var(--suave); }
+  .sim { display: block; width: fit-content; margin-top: .55rem; padding: .4rem .8rem; border-radius: 999px; background: var(--verde); color: var(--tinta); font-weight: 600; }
+  .tabela { display: block; padding: .85rem; border-radius: .8rem .8rem 0 0; background: #fff; }
+  .tabela i { display: block; height: 1.05rem; margin-bottom: .4rem; border-radius: 3px; background: var(--suave); }
+  .tabela .mudou { background: var(--verde); }
+  .solto { order: -1; margin: 0 0 .75rem; }
+  .envelope { display: block; height: 7rem; border-radius: .8rem .8rem 0 0; background: linear-gradient(to bottom right, #fff 49.5%, var(--linha) 50%, #fff 51%) left / 50% 100% no-repeat, linear-gradient(to bottom left, #fff 49.5%, var(--linha) 50%, #fff 51%) right / 50% 100% no-repeat; }
+  .menores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .menores > div { padding: 1.4rem 1.5rem 1.5rem; border: 1px solid var(--linha); border-radius: 1.2rem; background: var(--cartao); }
+  .menores h4 { margin-bottom: .4rem; font-size: 1.2rem; line-height: 1.2; letter-spacing: -.02em; }
+  .menores p { color: var(--apoio); }
+
+  /* Ficha de um projeto */
+  .ilustra { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 2.5rem; }
+  .fatos { display: grid; gap: 1.3rem; padding: 0; list-style: none; }
+  .fatos li { font-size: .9375rem; line-height: 1.4; color: var(--apoio); }
+  .fatos b { display: block; margin-bottom: .3rem; color: var(--tinta); font: 700 2.2rem/1 var(--titulo); letter-spacing: -.04em; white-space: nowrap; }
+  /* Quem sou: um caminho por projeto, com o verde onde a pessoa entra */
+  .caminhos { display: grid; gap: 1.7rem; padding: .4rem 0; }
+  .caminho > a { display: inline-block; margin-bottom: .55rem; font: 700 1.0625rem/1.3 var(--titulo); text-decoration: none; }
+  .caminho > a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .caminho ol { display: flex; margin: 0; padding: 0; list-style: none; font-size: .875rem; font-weight: 500; line-height: 1.3; }
+  .caminho li { display: flex; align-items: center; }
+  .caminho li span { padding: .55rem .95rem; border: 1.5px solid var(--cinza); border-radius: 1.4rem; background: var(--cartao); }
+  .caminho .pessoa span { border-color: var(--verde); background: var(--verde); font-weight: 700; }
+  .caminho li + li::before { content: ""; flex: none; width: 1.5rem; height: .6rem; margin-right: -1px; background: linear-gradient(var(--tinta), var(--tinta)) 0 50% / 100% 1.5px no-repeat; }
+  .surge .caminho > a { animation: surge .35s calc(var(--r) * .22s) ease both; }
+  .surge .caminho li { animation: passa .4s calc(var(--r) * .22s + var(--i) * .2s) ease both; }
+  @keyframes passa { from { opacity: 0; transform: translateX(-.8rem); } }
+  /* Simulação da tela de balanço */
+  .fala > .balanco { margin: 1.8rem 0 2.2rem; }
+  .janela { padding: 1.4rem 1.6rem 1.5rem; border: 1px solid var(--linha); border-radius: 1.4rem; background: var(--cartao); font-variant-numeric: tabular-nums; }
+  .janela-topo { padding-bottom: .9rem; border-bottom: 1px solid var(--linha); font: 700 1.25rem/1.2 var(--titulo); }
+  .lados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1.1rem; }
+  .lados > div { display: flex; flex-direction: column; }
+  .total { flex: 1; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: .8rem; font-size: .875rem; font-weight: 600; line-height: 1.3; color: var(--apoio); }
+  .total b { margin-top: .25rem; color: var(--tinta); font: 700 1.6rem/1.1 var(--titulo); letter-spacing: -.02em; white-space: nowrap; }
+  .lados dl { display: flex; flex-direction: column; gap: .5rem; height: 19rem; }
+  .bloco { display: flex; flex-direction: column; justify-content: space-between; flex-basis: 0; min-height: 3.7rem; padding: .55rem .85rem; border: 1px solid var(--cinza); border-radius: .9rem; line-height: 1.3; }
+  .bloco.curto { background: var(--suave); border-color: var(--tinta); }
+  .bloco dt, .indices dt { font-size: .875rem; font-weight: 500; color: var(--apoio); }
+  .bloco dd, .indices dd { font-weight: 600; white-space: nowrap; }
+  .indices { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 1.5rem; margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--linha); }
+  .indices dd { font-size: 1.0625rem; }
+  .balanco figcaption { max-width: 42rem; margin-top: .8rem; font-size: .9375rem; line-height: 1.45; color: var(--apoio); }
+  /* Simulações dos projetos de documentos e de prestadores */
+  .fala > .simula { margin: 1.8rem 0 2.2rem; }
+  .simula figcaption { max-width: 42rem; margin-top: .8rem; font-size: .9375rem; line-height: 1.45; color: var(--apoio); }
+  .simula .balao { width: fit-content; margin: 0 0 1.2rem auto; background: var(--tinta); color: #fff; }
+  .buscas { margin: 0 0 1.2rem; padding: 0; list-style: none; border-block: 1px solid var(--linha); font-size: .9375rem; line-height: 1.4; color: var(--apoio); }
+  .buscas li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: 1rem; padding: .6rem 0; }
+  .buscas li + li { border-top: 1px solid var(--linha); }
+  .buscas b { color: var(--tinta); font-weight: 600; }
+  .buscas span { color: var(--tinta); }
+  .dito { max-width: 38rem; font-weight: 500; }
+  .fonte { margin: .9rem 0 0; padding: .9rem 1.1rem; border-radius: .9rem; background: var(--suave); font-size: .9375rem; line-height: 1.45; }
+  .fonte footer { margin-top: .3rem; color: var(--apoio); }
+  .contas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; font-size: .9375rem; }
+  .conta-t { margin-bottom: .6rem; font: 700 1.125rem/1.25 var(--titulo); }
+  .contas dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--linha); line-height: 1.35; }
+  .contas dt { font-weight: 400; color: var(--apoio); }
+  .contas dd { font-weight: 600; text-align: right; white-space: nowrap; }
+  .contas .soma { border-top-color: var(--tinta); }
+  .contas .soma dt, .contas .soma dd { color: var(--tinta); font-weight: 700; }
+  .selos { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 0; padding: 1.1rem 0 0; border-top: 1px solid var(--linha); list-style: none; font-size: .875rem; font-weight: 600; line-height: 1.3; }
+  .selos li { padding: .45rem .9rem; border: 1.5px solid var(--cinza); border-radius: 999px; }
+  .selos .verde { border-color: var(--verde); background: var(--verde); }
+  .fluxo { --no: var(--cartao); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 1.6rem 1.6rem 1.5rem; border: 1px solid var(--linha); border-radius: 1.2rem; background: var(--cartao); list-style: none; counter-reset: passo; }
+  .fluxo li { position: relative; padding: 2.7rem 1.4rem 0 0; font-weight: 500; line-height: 1.3; counter-increment: passo; }
+  .fluxo li::before { content: counter(passo); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1.5px solid currentColor; border-radius: 50%; background: var(--no); font-size: .8125rem; font-weight: 700; }
+  .fluxo li::after { content: ""; position: absolute; left: 1.9rem; right: 0; top: .9rem; height: 1.5px; background: currentColor; opacity: .28; }
+  .fluxo li:last-child::after { display: none; }
+  .fluxo .pessoa { font-weight: 700; }
+  .fluxo .pessoa::before { border-color: var(--verde); background: var(--verde); box-shadow: 0 0 0 .3rem var(--verde-suave); }
+  .fluxo .pessoa span { background: linear-gradient(transparent 60%, var(--verde-suave) 60%); }
+  .feito, .grupo dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 3rem; }
+  dt { font-weight: 700; }
+  .feito dd, .grupo dd { margin-top: .15rem; color: var(--apoio); }
+
+  /* Tecnologias */
+  .grupo { padding: 1.6rem 1.7rem 1.8rem; border: 1px solid var(--linha); border-radius: 1.2rem; background: var(--cartao); }
+  .fala .grupo h3 { margin-bottom: 1.3rem; padding-top: 0; font-size: 1.3rem; line-height: 1.2; }
+
+  .grupo dl > div { position: relative; min-height: 2.6rem; padding-left: 3.4rem; }
+  .grupo dl > .dois { padding-left: 6.3rem; }
+  .logo { position: absolute; left: 0; top: .1rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid var(--linha); border-radius: .7rem; background: var(--cartao); }
+  .logo.escuro { border-color: var(--tinta); background: var(--tinta); }
+  .logo + .logo { left: 2.9rem; }
+  .logo svg { width: 1.75rem; height: 1.75rem; }
+  .logo.mono { font: 700 .6875rem/1 var(--texto); letter-spacing: .02em; }
+  .medidas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+  .medidas li { padding: 1.1rem 1.2rem 1.2rem; border: 1px solid var(--linha); border-radius: 1.2rem; background: var(--cartao); font-size: .9375rem; line-height: 1.35; color: var(--apoio); }
+  .medidas b { display: block; margin-bottom: .35rem; color: var(--tinta); font: 700 1.7rem/1 var(--titulo); letter-spacing: -.03em; white-space: nowrap; }
+
+  /* Trajetória */
+  .tempo { padding: 1.5rem 1.7rem 1.3rem; border: 1px solid var(--linha); border-radius: 1.2rem; background: var(--cartao); }
+  .cab, .linha li { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 0 1.6rem; align-items: center; }
+  .cab { font-weight: 600; }
+  .meses, .tr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .meses { font-size: .8125rem; font-weight: 500; color: var(--apoio); text-align: center; }
+  .linha { margin-top: .6rem; padding: 0; list-style: none; }
+  .linha li { padding: .4rem 0; border-top: 1px solid var(--linha); }
+  .linha .nome { display: block; font-weight: 600; line-height: 1.3; }
+  .linha .quando { display: block; font-size: .9375rem; color: var(--apoio); }
+  .tr { align-items: center; height: 2.8rem; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), var(--linha) calc(100% / 12 - 1px) calc(100% / 12)); }
+  .tr i { grid-column: var(--de) / span var(--n); height: 1.1rem; margin-inline: 3px; border-radius: 999px; background: var(--cinza); }
+  .tr .principal { background: var(--tinta); }
+  .nota { margin-top: .9rem; font-size: .9375rem; color: var(--apoio); }
+
+
+  @media (max-width: 46rem) {
+    .topo { padding: calc(.7rem + env(safe-area-inset-top)) var(--borda) 1rem; background: linear-gradient(var(--fundo) 80%, rgba(244, 245, 242, 0)); }
+    .js .conversa .topo .botao { display: none; }
+    .abertura { padding-top: 1rem; }
+    .oi { margin-bottom: .6rem; font-size: 1.0625rem; }
+    h1 { font-size: clamp(1.85rem, 8.6vw, 2.2rem); }
+    .lide { margin-top: 1rem; font-size: 1rem; line-height: 1.5; }
+    .perguntas { padding-top: 1.4rem; padding-bottom: 1.5rem; }
+    .js .compositor { min-height: 3.2rem; margin-bottom: .9rem; }
+    .chips { gap: .5rem; }
+    .chip { min-height: 2.75rem; padding: 0 1rem; font-size: .9375rem; }
+    .cartao .painel { height: 9.5rem; }
+    .js .conversa .perguntas { padding-top: 1.4rem; padding-bottom: calc(.6rem + env(safe-area-inset-bottom)); }
+    .js .conversa .compositor { min-height: 2.9rem; margin-bottom: .45rem; padding-block: .25rem; }
+    .js .conversa .enviar { width: 2.4rem; height: 2.4rem; }
+    .js .conversa .chip { min-height: 2.75rem; }
+    .cartoes { grid-template-columns: minmax(0, 1fr); }
+    .cartao, .cartao:nth-child(-n+2) { grid-column: auto; }
+    .menores, .ilustra, .feito, .grupo dl { grid-template-columns: minmax(0, 1fr); }
+    .ilustra { gap: 1.5rem; }
+    .fatos, .medidas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .janela { padding: 1.1rem 1rem 1.2rem; }
+    .contas { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+    .buscas li { grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; }
+    .buscas b { grid-column: 1 / -1; }
+    .lados { gap: .6rem; }
+    .total b { font-size: 1.3rem; }
+    .lados dl { height: 22rem; }
+    .bloco { min-height: 4.7rem; padding: .5rem .65rem; }
+    .bloco dt { font-size: .8125rem; }
+    .indices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .caminho ol { flex-direction: column; align-items: flex-start; }
+    .caminho li { flex-direction: column; align-items: flex-start; }
+    .caminho li + li::before { width: 1.5px; height: .7rem; margin: 0 0 0 1.4rem; background: var(--tinta); }
+    .fluxo { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 1.3rem .4rem; }
+    .fluxo li { min-height: 3.4rem; padding: .25rem 0 1.1rem 3rem; }
+    .fluxo li::after { left: .92rem; right: auto; top: 1.9rem; bottom: 0; width: 1.5px; height: auto; }
+    .grupo, .tempo { padding: 1.3rem 1.2rem 1.4rem; }
+    .cab, .linha li { grid-template-columns: minmax(0, 1fr); }
+    .cab > span { display: none; }
+    .linha li { padding: .8rem 0 .1rem; }
+    .linha .nome, .linha .quando { display: inline; }
+    .linha .nome::after { content: ", "; font-weight: 400; }
+    .tr { height: 2.1rem; }
+    .meses span i { display: none; }
+    .js .conversa .chips { flex-wrap: nowrap; justify-content: flex-start; margin-inline: calc(var(--borda) * -1); padding: .3rem var(--borda); overflow-x: auto; scrollbar-width: none; }
+    .js .conversa .chips::-webkit-scrollbar { display: none; }
+    .js .conversa .aviso { display: none; }
+    .js .conversa .area { padding-bottom: 11.5rem; }
+    .js .resposta.atual { min-height: calc(100dvh - 12rem); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  @media print {
+    .topo-acoes, .perguntas, .pular, .seguir, .cartao .painel { display: none !important; }
+    .abertura { display: block !important; }
+    .resposta[hidden] { display: block !important; }
+    .area { padding-bottom: 0 !important; }
+    .resposta { break-inside: avoid-page; }
+    .tr i, .fluxo .pessoa::before, .pergunta span, mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="#inicio"><span class="rp" aria-hidden="true">RP</span>Rafael Prates</a>
+  <span class="topo-acoes"><a class="nova-conversa" href="#inicio">Nova conversa</a><a class="botao vazado" href="https://www.linkedin.com/in/rafael-prates-76b1a4367/">LinkedIn</a></span>
+</header>
+
+<main>
+  <p class="previa">Esta é uma prévia do arquivo, sem a conversa. Para ver o portfólio completo, abra no navegador (Safari ou Chrome).</p>
+  <section class="abertura" id="inicio">
+    <p class="oi">Oi, eu sou o Rafael</p>
+    <h1>Construo sistemas que fazem o trabalho repetitivo e deixam <mark>a decisão</mark> com uma pessoa.</h1>
+    <p class="lide">Estudo Engenharia de Computação na <span style="white-space:nowrap">PUC-Rio</span> e faço estágio na Akross, que desenvolve software sob medida para telecom e grandes empresas.</p>
+  </section>
+
+  <nav class="perguntas" aria-label="Perguntas">
+    <p class="rotulo">Escolha uma pergunta</p>
+    <div class="compositor"><span class="digitado" aria-hidden="true"></span><button type="button" class="enviar" aria-label="Mostrar a resposta inteira" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg><span class="parar"></span></button></div>
+    <div class="chips">
+      <a class="chip" href="#sobre">Quem sou</a>
+      <a class="chip" href="#projetos">Projetos</a>
+      <a class="chip" href="#ia">Como trabalho com IA</a>
+      <a class="chip" href="#tecnologias">Tecnologias</a>
+      <a class="chip" href="#trajetoria">Trajetória</a>
+      <a class="chip" href="#contato">Contato</a>
+    </div>
+    <p class="aviso">As respostas foram escritas por mim. Não há IA respondendo aqui: a digitação é um efeito.</p>
+  </nav>
+
+  <div class="area">
+    <section class="resposta" id="sobre">
+      <h2 class="pergunta" tabindex="-1"><span>Quem é você?</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <p class="forte" data-b="t">Estudo Engenharia de Computação na PUC-Rio e faço estágio na Akross, que desenvolve software sob medida para telecom e grandes empresas.</p>
+        <p data-b="t">Transformo o que as pessoas pedem em requisitos, desenvolvo e acompanho o sistema depois que ele entra no ar.</p>
+        <p data-b="t">Meus projetos têm uma ideia em comum: o sistema faz o trabalho repetitivo e a decisão fica com uma pessoa. O verde marca onde ela entra em cada um.</p>
+        <div class="caminhos" data-b="v">
+          <div class="caminho" style="--r:0"><a href="#projetos/financas">Gestão financeira</a><ol><li style="--i:0"><span>Peço na conversa</span></li><li style="--i:1"><span>O sistema monta o recibo</span></li><li style="--i:2" class="pessoa"><span>Eu confiro e aprovo</span></li><li style="--i:3"><span>Grava e atualiza o painel</span></li></ol></div>
+          <div class="caminho" style="--r:1"><a href="#projetos/regulatorio">Obrigações regulatórias</a><ol><li style="--i:0"><span>Coleta as bases públicas</span></li><li style="--i:1"><span>Compara com a anterior</span></li><li style="--i:2"><span>Separa o que é crítico</span></li><li style="--i:3" class="pessoa"><span>A área responsável avalia</span></li></ol></div>
+          <div class="caminho" style="--r:2"><a href="#projetos/documentos">Consulta a documentos</a><ol><li style="--i:0"><span>Recebe a pergunta</span></li><li style="--i:1"><span>O agente faz as buscas</span></li><li style="--i:2"><span>Confere cada citação</span></li><li style="--i:3" class="pessoa"><span>O jurídico decide</span></li></ol></div>
+          <div class="caminho" style="--r:3"><a href="#projetos/parceiros">Pagamento de parceiros</a><ol><li style="--i:0"><span>Lê o contrato em PDF</span></li><li style="--i:1"><span>Calcula valor e multa</span></li><li style="--i:2" class="pessoa"><span>Operador e financeiro aprovam</span></li><li style="--i:3"><span>Envia ao SAP</span></li></ol></div>
+          <div class="caminho" style="--r:4"><a href="#projetos/rh">Avisos do RH</a><ol><li style="--i:0"><span>Lê a planilha</span></li><li style="--i:1"><span>Separa quem recebe hoje</span></li><li style="--i:2"><span>Envia o aviso</span></li><li style="--i:3" class="pessoa"><span>O RH acompanha e corrige</span></li></ol></div>
+        </div>
+      </div>
+    </section>
+    <section class="resposta" id="projetos">
+      <h2 class="pergunta" tabindex="-1"><span>Quais projetos você fez?</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <p data-b="t">Estes são os cinco principais. Clique em um para ver o que ele faz e como foi feito. Os de clientes aparecem sem o nome da empresa e sem link para o código, por confidencialidade.</p>
+        <div class="cartoes" data-b="v">
+          <a class="cartao" href="#projetos/financas"><span class="tipo">Projeto pessoal</span><span class="titulo">Gestão financeira que conversa com a IA</span><span class="painel escura" aria-hidden="true"><span class="cena"><span class="balao">Cadastra este contrato</span><span class="papel"><i style="width:70%"></i><i style="width:90%"></i><i style="width:55%"></i><b class="sim">Conferir e aprovar</b></span></span></span></a>
+          <a class="cartao" href="#projetos/regulatorio"><span class="tipo">Grande operadora de telecom</span><span class="titulo">Acompanhamento de obrigações regulatórias</span><span class="painel" aria-hidden="true"><span class="cena"><span class="tabela"><i></i><i></i><i class="mudou"></i><i></i><i></i></span><b class="sim solto">1 mudança para avaliar</b></span></span></a>
+          <a class="cartao" href="#projetos/documentos"><span class="tipo">Jurídico de uma empresa de telecom</span><span class="titulo">Perguntas e respostas sobre documentos</span><span class="painel escura" aria-hidden="true"><span class="cena"><span class="balao">Quando isso foi aprovado?</span><span class="papel"><i style="width:92%"></i><i style="width:74%"></i><b class="sim">Abrir a fonte</b></span></span></span></a>
+          <a class="cartao" href="#projetos/parceiros"><span class="tipo">Empresa de infraestrutura de telecom</span><span class="titulo">Medição e pagamento de prestadores</span><span class="painel" aria-hidden="true"><span class="cena"><span class="papel"><i style="width:85%"></i><i style="width:60%"></i><b class="sim">Operador aprovou</b><b class="sim">Financeiro aprovou</b></span></span></span></a>
+          <a class="cartao" href="#projetos/rh"><span class="tipo">RH da Akross</span><span class="titulo">E-mails automáticos do RH</span><span class="painel escura" aria-hidden="true"><span class="cena"><span class="envelope"></span><b class="sim solto">Revisar antes de enviar</b></span></span></a>
+        </div>
+        <h3 data-b="t">Outros projetos</h3>
+        <div class="menores" data-b="v"><div><h4>Robô que atualiza o quadro do time</h4><p>Lê o sistema de um cliente, só para consulta, e atualiza as tarefas no monday, o quadro em que o time se organiza. Grava apenas o que mudou e para sozinho se a quantidade de mudanças parecer errada. Feito em Python.</p></div><div><h4>Métricas do uso de IA</h4><p>Plataforma interna que mostra às lideranças quanto os times usam IA para programar e o que entregam, sem ranking de pessoas. Em um time de quatro estagiários, fiz a base técnica, as telas e o controle de acesso.</p></div><div><h4>Memória para assistentes de IA</h4><p>Cada conversa com o assistente começa sem lembrar do que já foi decidido. Criei um pacote que faz todos do time partirem das mesmas regras, e a parte pessoal de uma base de conhecimento que o assistente consulta e alimenta, com um filtro que barra senhas e dados sensíveis.</p></div><div><h4>Agentes de IA que consultam documentos</h4><p>Meu primeiro projeto na empresa. Organizei por assunto os agentes, que são assistentes de IA especializados, e preparei a aplicação para rodar igual em qualquer máquina com Docker.</p></div></div>
+      </div>
+    </section>
+    <section class="resposta" id="projetos/financas">
+      <h2 class="pergunta" tabindex="-1"><span>Quero saber mais sobre: Gestão financeira que conversa com a IA</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <div class="texto" data-b="t"><p class="origem">Projeto pessoal</p><p>É uma plataforma de gestão financeira para um negócio pequeno, feita sobre o método das partidas dobradas: todo valor sai de uma conta e entra em outra. Caixa, balanço, índices de liquidez e fluxo de caixa são calculados a partir dos mesmos lançamentos, e o sistema avisa se o balanço não fechar.</p><p>O saldo em caixa engana quando parte do dinheiro já está prometida em contrato. Por isso ela também mostra quanto está comprometido e quanto sobra, com contratos, parcelas e calendário de pagamentos. Dá para usar pela conversa: o Claude consulta o caixa ou cadastra um contrato, e nada que mexe em dinheiro é gravado antes de eu conferir um recibo.</p></div>
+        <figure class="balanco" data-b="v"><div class="janela"><p class="janela-topo">Balanço</p>
+          <div class="lados"><div><p class="total">Ativo<b>R$ 120.000</b></p><dl><div class="bloco curto" style="flex-grow:84"><dt>Ativo circulante</dt><dd>R$ 84.000</dd></div><div class="bloco" style="flex-grow:36"><dt>Ativo não circulante</dt><dd>R$ 36.000</dd></div></dl></div><div><p class="total">Passivo e patrimônio líquido<b>R$ 120.000</b></p><dl><div class="bloco curto" style="flex-grow:30"><dt>Passivo circulante</dt><dd>R$ 30.000</dd></div><div class="bloco" style="flex-grow:20"><dt>Passivo não circulante</dt><dd>R$ 20.000</dd></div><div class="bloco" style="flex-grow:70"><dt>Patrimônio líquido</dt><dd>R$ 70.000</dd></div></dl></div></div>
+          <dl class="indices"><div><dt>Liquidez corrente</dt><dd>2,8</dd></div><div><dt>Liquidez seca</dt><dd>2,4</dd></div><div><dt>Liquidez imediata</dt><dd>1,7</dd></div><div><dt>Capital circulante líquido</dt><dd>R$ 54.000</dd></div></dl></div>
+          <figcaption>Simulação da tela de balanço, com valores inventados. A altura de cada bloco acompanha o valor, e os dois blocos de curto prazo, em cinza, formam a liquidez.</figcaption></figure>
+        <div class="ilustra" data-b="v"><div class="painel escura" aria-hidden="true"><span class="cena"><span class="balao">Cadastra este contrato</span><span class="papel"><i style="width:70%"></i><i style="width:90%"></i><i style="width:55%"></i><b class="sim">Conferir e aprovar</b></span></span></div><ul class="fatos"><li><b>34</b>funções do sistema que a IA pode usar</li><li><b>1.800+</b>testes automáticos</li></ul></div>
+        <div data-b="v"><ol class="fluxo"><li>Peço na conversa</li><li>O sistema monta o recibo</li><li class="pessoa"><span>Eu confiro e aprovo</span></li><li>Grava e atualiza o painel</li></ol></div>
+        <h3 data-b="t">Como foi feito</h3>
+        <dl class="feito" data-b="v"><div><dt>Next.js e TypeScript</dt><dd>Base para construir aplicações web. Nela estão as telas e as regras de cálculo, as mesmas que a IA usa.</dd></div><div><dt>PostgreSQL</dt><dd>Banco de dados. Guarda lançamentos, contratos e o histórico de quem mudou o quê, inclusive quando foi pela IA.</dd></div><div><dt>MCP</dt><dd>Servidor com o SDK oficial, 34 ferramentas e OAuth. Toda escrita passa por um recibo de uso único antes de gravar.</dd></div><div><dt>Login com Google e cópia diária</dt><dd>Só entram os e-mails autorizados, e o banco tem uma cópia criptografada por dia.</dd></div></dl>
+        <p class="seguir" data-b="v"><a class="chip" href="#projetos">Voltar aos projetos</a><a class="chip" href="#projetos/regulatorio">Próximo: Acompanhamento de obrigações regulatórias</a></p>
+      </div>
+    </section>
+    <section class="resposta" id="projetos/regulatorio">
+      <h2 class="pergunta" tabindex="-1"><span>Quero saber mais sobre: Acompanhamento de obrigações regulatórias</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <div class="texto" data-b="t"><p class="origem">Para uma grande operadora de telecom. Fui o principal desenvolvedor</p><p>A operadora precisa acompanhar compromissos assumidos com o regulador, e as bases públicas que mostram isso mudam sem aviso. O sistema roda todo dia: coleta mais de uma dezena de bases, compara com a versão anterior, separa o que é crítico e avisa por e-mail. Um portal substituiu o cruzamento que era feito à mão em planilhas. Fiz a coleta, a padronização dos dados e o portal, e respondi pelo sistema em produção.</p></div>
+        <div class="ilustra" data-b="v"><div class="painel" aria-hidden="true"><span class="cena"><span class="tabela"><i></i><i></i><i class="mudou"></i><i></i><i></i></span><b class="sim solto">1 mudança para avaliar</b></span></div><ul class="fatos"><li><b>369×</b>mais rápida ficou uma consulta, com um índice</li><li><b>1.300+</b>testes automáticos</li><li><b>40 de 42</b>casos de aceite conformes na entrega</li></ul></div>
+        <div data-b="v"><ol class="fluxo"><li>Coleta as bases públicas</li><li>Padroniza e compara</li><li>Classifica o que mudou</li><li class="pessoa"><span>A área responsável avalia</span></li></ol></div>
+        <h3 data-b="t">Como foi feito</h3>
+        <dl class="feito" data-b="v"><div><dt>Python</dt><dd>Linguagem dos programas que tratam os dados. Escrevi o que coleta, e só baixa um arquivo quando ele mudou, e o que padroniza. Meu supervisor escreveu o que compara as versões e o que classifica as mudanças.</dd></div><div><dt>PostgreSQL</dt><dd>Banco de dados. Conduzi a mudança do Oracle para ele, em partes, com testes que comparavam os dois. Também criei índices, que são atalhos de busca: em uma tabela de 468 mil linhas, a consulta ficou 369 vezes mais rápida.</dd></div><div><dt>FastAPI e React</dt><dd>O FastAPI entrega os dados e o React monta as telas. Com os dois fiz o portal em que o cliente consulta, filtra e exporta as bases.</dd></div><div><dt>Testes e aceite</dt><dd>Mais de 1.300 testes automáticos. Para a entrega, preparei 42 casos de teste: 40 conformes, um com ressalva e um que não se aplicava.</dd></div></dl>
+        <p class="seguir" data-b="v"><a class="chip" href="#projetos">Voltar aos projetos</a><a class="chip" href="#projetos/documentos">Próximo: Perguntas e respostas sobre documentos</a></p>
+      </div>
+    </section>
+    <section class="resposta" id="projetos/documentos">
+      <h2 class="pergunta" tabindex="-1"><span>Quero saber mais sobre: Perguntas e respostas sobre documentos societários</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <div class="texto" data-b="t"><p class="origem">Para o jurídico de uma grande empresa de telecom. Desenvolvo o agente e a busca</p><p>O jurídico precisa encontrar decisões em anos de atas e atos societários. A pessoa pergunta em português, e um agente de IA procura no acervo, lê os trechos que encontrou e responde com a fonte de cada afirmação: documento, página e trecho literal.</p></div>
+        <div data-b="v"><ol class="fluxo"><li>O PDF vira texto pesquisável</li><li>O agente faz as buscas</li><li>A IA redige e o código confere as fontes</li><li class="pessoa"><span>O jurídico abre a fonte e decide</span></li></ol></div>
+        <figure class="simula" data-b="v"><div class="janela"><p class="balao">Quando foi aprovado o aumento de capital?</p>
+          <ol class="buscas"><li><b>Catálogo</b>atos de 2023 com o termo "capital"<span>2 atos</span></li><li><b>Trechos</b>aprovação de aumento do capital social<span>5 trechos</span></li><li><b>Documento</b>ata de 14/03/2023, item 3 da pauta<span>1 página</span></li></ol>
+          <p class="dito">O aumento de capital foi aprovado em 14 de março de 2023, pelo Conselho de Administração.</p>
+          <blockquote class="fonte"><p>"aprovado, por unanimidade, o aumento do capital social da Companhia"</p><footer>Ata da reunião de 14/03/2023, item 3, página 2</footer></blockquote></div>
+          <figcaption>Simulação com um documento inventado. As três linhas do meio são as buscas que o agente decidiu fazer antes de responder.</figcaption></figure>
+        <h3 data-b="t">Leitura dos PDFs</h3>
+        <p data-b="t">Os PDFs passam pelo Azure AI Document Intelligence, que reconhece o texto de cada página, inclusive em documento digitalizado. O texto é dividido em trechos, e cada um guarda o ato, o documento, a página, o item da pauta, a data e uma etiqueta de permissão. É o que permite citar a página certa e filtrar pelo acesso de quem pergunta.</p>
+        <p data-b="t">Da mesma leitura sai a ficha de cada ato no catálogo, com empresa, órgão, tipo, data e deliberações. Quando a extração deixa dúvida, ela vai para a revisão de uma pessoa antes de entrar.</p>
+        <h3 data-b="t">Como o agente procura</h3>
+        <p data-b="t">O agente lê a pergunta, decide o que procurar, avalia o que voltou e procura de novo se faltar algo, em até três rodadas. Uma pergunta sobre o que foi decidido em certa reunião pede dois passos: achar o ato e depois ler o item da pauta. Para isso ele tem três ferramentas, todas só de leitura.</p>
+        <dl class="feito" data-b="v"><div><dt>Consultar o catálogo</dt><dd>Busca estruturada em SQL, por empresa, órgão, tipo, período e termo. Quando a pergunta pede "todos os atos de 2024", a lista sai inteira daqui, sem depender da memória do modelo.</dd></div><div><dt>Buscar trechos</dt><dd>Busca híbrida no Azure AI Search. A palavra-chave acerta nomes e termos exatos, o vetor encontra o mesmo assunto escrito de outro jeito, e o reranqueamento põe na frente o que melhor responde.</dd></div><div><dt>Ler o documento</dt><dd>Abre o texto de um documento já encontrado, inteiro ou só em um item da pauta, para responder com o contexto completo.</dd></div><div><dt>Permissão antes da busca</dt><dd>As três ferramentas só enxergam o que a pessoa pode ver. Um documento fora do acesso dela se comporta como se não existisse.</dd></div></dl>
+        <h3 data-b="t">Da busca à resposta</h3>
+        <p data-b="t">Com o material em mãos, a IA redige a resposta e indica a fonte de cada afirmação. Só depois disso o código confere as citações: o trecho precisa existir, igual, em um documento que o agente encontrou naquela pergunta. Afirmação sem fonte válida é retirada, e, se nada sobra, a resposta vira "não localizei", com o motivo.</p>
+        <p data-b="t">A IA procura e escreve, e o código garante que a citação existe. Se a frase interpreta bem o trecho, quem avalia é o jurídico, que vê os dois lado a lado.</p>
+        <p class="seguir" data-b="v"><a class="chip" href="#projetos">Voltar aos projetos</a><a class="chip" href="#projetos/parceiros">Próximo: Medição e pagamento de prestadores</a></p>
+      </div>
+    </section>
+    <section class="resposta" id="projetos/parceiros">
+      <h2 class="pergunta" tabindex="-1"><span>Quero saber mais sobre: Medição e pagamento de prestadores de serviço</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <div class="texto" data-b="t"><p class="origem">Para uma empresa de infraestrutura de telecom. Desenvolvo a plataforma</p><p>A empresa paga parceiros que instalam e atendem em campo, e cada contrato tem preço, prazo e multa próprios. A plataforma cobre o caminho inteiro: lê o contrato em PDF, guarda as regras em tabela, calcula o valor e a multa de cada serviço e, depois de duas aprovações, envia o pagamento ao SAP da empresa por API.</p></div>
+        <div data-b="v"><ol class="fluxo"><li>Lê o contrato em PDF e grava em tabela</li><li>Calcula valor e multa</li><li class="pessoa"><span>Operador e financeiro aprovam</span></li><li>Envia ao SAP por API</li></ol></div>
+        <figure class="simula" data-b="v"><div class="janela"><div class="contas">
+          <div><p class="conta-t">Contrato lido do PDF</p><dl><div><dt>Serviço</dt><dd>Instalação</dd></div><div><dt>Preço</dt><dd>R$ 1.000</dd></div><div><dt>Prazo</dt><dd>5 dias</dd></div><div><dt>Multa por dia de atraso</dt><dd>5%</dd></div><div><dt>Origem</dt><dd>página 4</dd></div></dl></div>
+          <div><p class="conta-t">Conta do serviço</p><dl><div><dt>Executado em</dt><dd>7 dias</dd></div><div><dt>Valor</dt><dd>R$ 1.000</dd></div><div><dt>Multa, 2 dias de 5%</dt><dd>menos R$ 100</dd></div><div class="soma"><dt>A pagar</dt><dd>R$ 900</dd></div></dl></div></div>
+          <ul class="selos"><li class="verde">Operador aprovou</li><li class="verde">Financeiro aprovou</li><li>Enviado ao SAP</li></ul></div>
+          <figcaption>Simulação com contrato e valores inventados. O preço, o prazo e a multa lidos do PDF são os que entram na conta.</figcaption></figure>
+        <h3 data-b="t">Do PDF para a tabela</h3>
+        <p data-b="t">O contrato entra em PDF e passa pelo Azure AI Document Intelligence, o mesmo leitor do projeto de documentos societários. Ele reconhece textos e tabelas, e os campos viram registros no banco: itens, preços por faixa, prazos, multas e vigência. Cada campo guarda a página de onde saiu, e uma pessoa confere a leitura antes de o contrato valer.</p>
+        <p data-b="t">Com o contrato em tabela, qualquer preço ou prazo é consultado sem abrir o PDF, e o cálculo lê as regras dali.</p>
+        <h3 data-b="t">Do serviço à multa</h3>
+        <p data-b="t">Para cada ordem de serviço, o sistema encontra o contrato e o item, aplica o preço e mede o prazo: dias de atraso na instalação, horas além do combinado no reparo. A multa segue a faixa do contrato e nunca passa do valor do serviço. Quando a culpa do atraso não é do parceiro, ela pode ser abonada com justificativa.</p>
+        <h3 data-b="t">Da aprovação ao SAP</h3>
+        <p data-b="t">O operador confere e aprova, e depois o financeiro. Só com as duas aprovações o pagamento segue para o SAP pela API, sem ninguém digitar de novo, e o andamento do pedido volta para a plataforma.</p>
+        <h3 data-b="t">Como foi feito</h3>
+        <dl class="feito" data-b="v"><div><dt>Cálculo por regra fixa</dt><dd>A IA lê o contrato, mas não decide valor nenhum. A mesma entrada dá sempre o mesmo resultado, e a tela mostra a conta de cada serviço.</dd></div><div><dt>Python e FastAPI</dt><dd>Regras de cálculo separadas por modelo, telas em Jinja2 renderizadas no servidor e SQLAlchemy sobre PostgreSQL ou Oracle.</dd></div><div><dt>Aprovação em duas etapas</dt><dd>Cada etapa trava o registro antes de gravar, para duas pessoas não aprovarem a mesma coisa ao mesmo tempo.</dd></div><div><dt>Login único e auditoria</dt><dd>Entrada com a conta corporativa, papel que define o que cada pessoa pode fazer e registro de quem fez cada ação.</dd></div></dl>
+        <p class="seguir" data-b="v"><a class="chip" href="#projetos">Voltar aos projetos</a><a class="chip" href="#projetos/rh">Próximo: E-mails automáticos do RH</a></p>
+      </div>
+    </section>
+    <section class="resposta" id="projetos/rh">
+      <h2 class="pergunta" tabindex="-1"><span>Quero saber mais sobre: E-mails automáticos do RH</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <div class="texto" data-b="t"><p class="origem">Para uso interno da Akross</p><p>Automatizei avisos que o RH precisa mandar toda semana e todo mês: aniversário, tempo de casa, feriados e agendamento do exame médico periódico. Depois fiz a primeira versão da plataforma web em que o RH revisa, corrige ou cancela cada envio. Outra pessoa do time assumiu a plataforma e desenvolveu a maior parte do que ela é hoje.</p></div>
+        <div class="ilustra" data-b="v"><div class="painel escura" aria-hidden="true"><span class="cena"><span class="envelope"></span><b class="sim solto">Revisar antes de enviar</b></span></div><ul class="fatos"><li><b>4</b>avisos que saem sozinhos, toda semana ou todo mês</li></ul></div>
+        <div data-b="v"><ol class="fluxo"><li>Lê a planilha do RH</li><li>Separa quem recebe hoje</li><li>Envia o aviso</li><li class="pessoa"><span>O RH acompanha e corrige</span></li></ol></div>
+        <h3 data-b="t">Como foi feito</h3>
+        <dl class="feito" data-b="v"><div><dt>n8n</dt><dd>Fluxos com Schedule Trigger, leitura da planilha, ramificação com IF e Switch e chamadas HTTP para e-mail e Slack.</dd></div><div><dt>Google Sheets e Slack</dt><dd>A planilha já era onde o RH trabalhava, então virou a origem dos dados. O Slack, aplicativo de mensagens da empresa, recebe os avisos internos.</dd></div></dl>
+        <p class="seguir" data-b="v"><a class="chip" href="#projetos">Voltar aos projetos</a><a class="chip" href="#projetos/financas">Próximo: Gestão financeira que conversa com a IA</a></p>
+      </div>
+    </section>
+    <section class="resposta" id="ia">
+      <h2 class="pergunta" tabindex="-1"><span>Como você trabalha com IA?</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <p class="forte" data-b="t">Uso IA para programar e como parte do que entrego: servidores MCP, busca com RAG e automações em n8n.</p>
+        <h3 data-b="t">MCP</h3>
+        <p data-b="t">Escrevi o servidor MCP da plataforma financeira com o SDK oficial em TypeScript. São 34 ferramentas com entrada validada em zod, servidas por Streamable HTTP sem sessão: cada pedido cria o servidor e o transporte e fecha os dois no fim. As ferramentas chamam as mesmas funções de regra que as telas usam.</p>
+        <p data-b="t">Dezenove ferramentas de escrita não gravam nada. Elas validam os dados e devolvem um recibo com código de uso único, válido por dez minutos. Só as duas ferramentas de confirmação gravam, e recebem apenas o código: os dados vêm do banco, e não da IA. Se o registro mudou depois do recibo, a confirmação é recusada.</p>
+        <div data-b="v"><ol class="fluxo"><li>A IA chama a ferramenta de preparo</li><li>O servidor valida e devolve o recibo</li><li class="pessoa"><span>Eu leio o recibo e aprovo</span></li><li>A confirmação grava pelo código</li></ol></div>
+        <dl class="feito" data-b="v"><div><dt>Autorização</dt><dd>OAuth com login pelo Google, token de acesso de uma hora e consentimento pedido a cada conexão. O servidor confere a lista de e-mails e de clientes permitidos em toda chamada.</dd></div><div><dt>Limites</dt><dd>60 chamadas por minuto por usuário, corpo de até 1 MB e lote JSON-RPC recusado.</dd></div><div><dt>Instrução escondida em texto</dt><dd>O que vem do banco sai como campo de dado, e as instruções do servidor dizem que aquilo nunca é comando. Editar e excluir sempre passam por recibo.</dd></div><div><dt>Testes</dt><dd>179 casos só no conector. Eles provam que preparar um recibo não altera nenhuma tabela e que um código não serve duas vezes.</dd></div></dl>
+        <h3 data-b="t">RAG</h3>
+        <p data-b="t">No serviço de perguntas sobre documentos societários, um agente decide o que procurar e repete a busca se faltar algo, em até três rodadas, com três ferramentas de leitura: catálogo, busca de trechos e leitura do documento. A permissão de quem pergunta é aplicada antes da pontuação, então um documento fora do escopo se comporta como inexistente.</p>
+        <p data-b="t">A resposta que o modelo redige é tratada como rascunho, e o código confere cada citação: ela precisa existir literalmente no trecho recuperado, ter de 20 a 400 caracteres e estar no escopo do usuário. Afirmação sem fonte válida é retirada. Se nada sobra, a resposta vira "não localizei", com o motivo tipado. Pergunta do tipo "liste todos" sai do catálogo em banco, e não do modelo.</p>
+        <p data-b="t">A busca de trechos é híbrida, com palavra-chave, vetor e reranqueamento no Azure AI Search. O índice e o modelo ficam atrás de interfaces, então as conferências não dependem de nenhum dos dois, e a avaliação abaixo roda sem rede, com índice local e modelo simulado.</p>
+        <div data-b="v"><ol class="fluxo"><li>O agente busca com filtro de permissão</li><li>Redige com citações</li><li>O código confere cada citação</li><li class="pessoa"><span>O jurídico abre a fonte e decide</span></li></ol></div>
+        <ul class="medidas" data-b="v"><li><b>35 de 35</b>perguntas de avaliação aprovadas</li><li><b>16 de 16</b>recusas corretas</li><li><b>18 de 18</b>respostas com citação válida</li><li><b>0</b>vazamentos de documento fora do escopo</li></ul>
+        <dl class="feito" data-b="v"><div><dt>Custo por pergunta</dt><dd>Teto de 5 chamadas ao modelo, 60 mil tokens de entrada, 3 mil de saída e 60 segundos.</dd></div><div><dt>Cache</dt><dd>24 horas, com chave por usuário, escopo e versão do acervo e das instruções.</dd></div><div><dt>Dados pessoais</dt><dd>Máscara para CPF, RG, passaporte, e-mail e telefone.</dd></div><div><dt>Auditoria</dt><dd>Trilha só de acréscimo, com gatilhos no banco que bloqueiam UPDATE e DELETE.</dd></div></dl>
+        <h3 data-b="t">n8n</h3>
+        <p data-b="t">Com n8n automatizei os avisos do RH: aniversário, tempo de casa, feriados e exame periódico. Os fluxos partem de Schedule Trigger ou de Webhook, leem a planilha no Google Sheets, ramificam com IF e Switch e consultam a API do Slack por HTTP Request para achar a pessoa pelo e-mail antes de avisar. No fluxo de aniversários, um nó AI Agent escolhe os aniversariantes.</p>
+        <p data-b="t">Onde a regra não cabe em nó pronto, uso o nó Code, em JavaScript. As chaves de acesso ficam nas credenciais do n8n, e não dentro do fluxo.</p>
+        <div data-b="v"><ol class="fluxo"><li>Schedule Trigger dispara</li><li>Lê a planilha e ramifica</li><li>Envia e-mail e Slack</li><li class="pessoa"><span>O RH acompanha e corrige</span></li></ol></div>
+        <h3 data-b="t">Claude Code</h3>
+        <p data-b="t">Programo com o Claude Code e trato o contexto como código. As regras do projeto ficam versionadas, hooks de SessionStart, PreToolUse e Stop injetam o estado e barram escrita sensível, e subagentes fazem investigação só de leitura e revisão em contexto limpo. Empacotei essa configuração como plugin, para o time instalar por marketplace.</p>
+        <p data-b="t">Conclusão da IA, para mim, é hipótese, e a arquitetura que ela propõe também. Eu sugiro caminhos, opino sobre as escolhas e só sigo quando entendo tudo o que está acontecendo.</p>
+      </div>
+    </section>
+    <section class="resposta" id="tecnologias">
+      <h2 class="pergunta" tabindex="-1"><span>Quais tecnologias você usa?</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <p data-b="t">O que uso e como usei em cada projeto.</p>
+        <div class="grupo" data-b="v"><h3>Linguagens</h3><dl><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><linearGradient id="python-python-original-a" gradientUnits="userSpaceOnUse" x1="70.252" y1="1237.476" x2="170.659" y2="1151.089" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#5A9FD4" /><stop offset="1" stop-color="#306998" /></linearGradient><linearGradient id="python-python-original-b" gradientUnits="userSpaceOnUse" x1="209.474" y1="1098.811" x2="173.62" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#FFD43B" /><stop offset="1" stop-color="#FFE873" /></linearGradient><path fill="url(#python-python-original-a)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z" transform="translate(0 10.26)" /><path fill="url(#python-python-original-b)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z" transform="translate(0 10.26)" /><radialGradient id="python-python-original-c" cx="1825.678" cy="444.45" r="26.743" gradientTransform="matrix(0 -.24 -1.055 0 532.979 557.576)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B8B8B8" stop-opacity=".498" /><stop offset="1" stop-color="#7F7F7F" stop-opacity="0" /></radialGradient><path opacity=".444" fill="url(#python-python-original-c)" d="M97.309 119.597c0 3.543-14.816 6.416-33.091 6.416-18.276 0-33.092-2.873-33.092-6.416 0-3.544 14.815-6.417 33.092-6.417 18.275 0 33.091 2.872 33.091 6.417z" /></svg></span>Python</dt><dd>Python 3.12 com tipagem e pydantic 2. É a linguagem dos serviços do projeto regulatório, do robô do quadro e do serviço de RAG, com httpx, tenacity para novas tentativas e structlog para log estruturado.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#fff" d="M22.67 47h99.67v73.67H22.67z" /><path fill="#007acc" d="M1.5 63.91v62.5h125v-125H1.5zm100.73-5a15.56 15.56 0 017.82 4.5 20.58 20.58 0 013 4c0 .16-5.4 3.81-8.69 5.85-.12.08-.6-.44-1.13-1.23a7.09 7.09 0 00-5.87-3.53c-3.79-.26-6.23 1.73-6.21 5a4.58 4.58 0 00.54 2.34c.83 1.73 2.38 2.76 7.24 4.86 8.95 3.85 12.78 6.39 15.16 10 2.66 4 3.25 10.46 1.45 15.24-2 5.2-6.9 8.73-13.83 9.9a38.32 38.32 0 01-9.52-.1 23 23 0 01-12.72-6.63c-1.15-1.27-3.39-4.58-3.25-4.82a9.34 9.34 0 011.15-.73L82 101l3.59-2.08.75 1.11a16.78 16.78 0 004.74 4.54c4 2.1 9.46 1.81 12.16-.62a5.43 5.43 0 00.69-6.92c-1-1.39-3-2.56-8.59-5-6.45-2.78-9.23-4.5-11.77-7.24a16.48 16.48 0 01-3.43-6.25 25 25 0 01-.22-8c1.33-6.23 6-10.58 12.82-11.87a31.66 31.66 0 019.49.26zm-29.34 5.24v5.12H56.66v46.23H45.15V69.26H28.88v-5a49.19 49.19 0 01.12-5.17C29.08 59 39 59 51 59h21.83z" /></svg></span>TypeScript</dt><dd>De ponta a ponta na plataforma financeira: esquema do banco, regras de negócio, Server Actions e ferramentas MCP compartilham os mesmos tipos, com zod na validação de entrada.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z" /><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z" /></svg></span>JavaScript</dt><dd>Em scripts de build, como o que derruba a compilação se uma Server Action não exigir usuário autenticado, e no nó Code do n8n.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#659AD3" d="M115.4 30.7L67.1 2.9c-.8-.5-1.9-.7-3.1-.7-1.2 0-2.3.3-3.1.7l-48 27.9c-1.7 1-2.9 3.5-2.9 5.4v55.7c0 1.1.2 2.4 1 3.5l106.8-62c-.6-1.2-1.5-2.1-2.4-2.7z" /><path fill="#03599C" d="M10.7 95.3c.5.8 1.2 1.5 1.9 1.9l48.2 27.9c.8.5 1.9.7 3.1.7 1.2 0 2.3-.3 3.1-.7l48-27.9c1.7-1 2.9-3.5 2.9-5.4V36.1c0-.9-.1-1.9-.6-2.8l-106.6 62z" /><path fill="#fff" d="M85.3 76.1C81.1 83.5 73.1 88.5 64 88.5c-13.5 0-24.5-11-24.5-24.5s11-24.5 24.5-24.5c9.1 0 17.1 5 21.3 12.5l13-7.5c-6.8-11.9-19.6-20-34.3-20-21.8 0-39.5 17.7-39.5 39.5s17.7 39.5 39.5 39.5c14.6 0 27.4-8 34.2-19.8l-12.9-7.6z" /></svg></span>C</dt><dd>Na faculdade e em firmware para Arduino: escrevi as telas de um visor de papel eletrônico de 296 por 128 pixels com as bibliotecas GxEPD2 e U8g2.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#ffda44" d="M8.562 15.256A21.2 21.2 0 0 0 16 16.449a21.2 21.2 0 0 0 7.438-1.194c1.864-.727 2.525-1.535 2.525-2V9.7a10.4 10.4 0 0 1-2.084 1.076A22.3 22.3 0 0 1 16 12.078a22.4 22.4 0 0 1-7.879-1.3A10.3 10.3 0 0 1 6.037 9.7v3.55c0 .474.663 1.278 2.525 2.006m0 6.705a15.6 15.6 0 0 0 2.6.741a25 25 0 0 0 4.838.453a25 25 0 0 0 4.838-.452a15.6 15.6 0 0 0 2.6-.741c1.864-.727 2.525-1.535 2.525-2v-3.39a10.7 10.7 0 0 1-1.692.825A23.5 23.5 0 0 1 16 18.74a23.5 23.5 0 0 1-8.271-1.348a11 11 0 0 1-1.692-.825v3.393c0 .466.663 1.271 2.525 2.001M16 30c5.5 0 9.963-1.744 9.963-3.894v-2.837a10.5 10.5 0 0 1-1.535.762l-.157.063A23.5 23.5 0 0 1 16 25.445a23.4 23.4 0 0 1-8.271-1.351l-.157-.063a10.5 10.5 0 0 1-1.535-.762v2.837C6.037 28.256 10.5 30 16 30" /><ellipse cx="16" cy="5.894" fill="#ffda44" rx="9.963" ry="3.894" /></svg></span>SQL</dt><dd>DDL e consultas escritas à mão em dois dialetos, Oracle e PostgreSQL, mantidos em paridade. Índices, particionamento de tabela pesada e travas de linha. Um índice deixou uma consulta 369 vezes mais rápida.</dd></div></dl></div>
+        <div class="grupo" data-b="v"><h3>Telas e serviços web</h3><dl><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><g fill="#61DAFB"><circle cx="64" cy="64" r="11.4" /><path d="M107.3 45.2c-2.2-.8-4.5-1.6-6.9-2.3.6-2.4 1.1-4.8 1.5-7.1 2.1-13.2-.2-22.5-6.6-26.1-1.9-1.1-4-1.6-6.4-1.6-7 0-15.9 5.2-24.9 13.9-9-8.7-17.9-13.9-24.9-13.9-2.4 0-4.5.5-6.4 1.6-6.4 3.7-8.7 13-6.6 26.1.4 2.3.9 4.7 1.5 7.1-2.4.7-4.7 1.4-6.9 2.3C8.2 50 1.4 56.6 1.4 64s6.9 14 19.3 18.8c2.2.8 4.5 1.6 6.9 2.3-.6 2.4-1.1 4.8-1.5 7.1-2.1 13.2.2 22.5 6.6 26.1 1.9 1.1 4 1.6 6.4 1.6 7.1 0 16-5.2 24.9-13.9 9 8.7 17.9 13.9 24.9 13.9 2.4 0 4.5-.5 6.4-1.6 6.4-3.7 8.7-13 6.6-26.1-.4-2.3-.9-4.7-1.5-7.1 2.4-.7 4.7-1.4 6.9-2.3 12.5-4.8 19.3-11.4 19.3-18.8s-6.8-14-19.3-18.8zM92.5 14.7c4.1 2.4 5.5 9.8 3.8 20.3-.3 2.1-.8 4.3-1.4 6.6-5.2-1.2-10.7-2-16.5-2.5-3.4-4.8-6.9-9.1-10.4-13 7.4-7.3 14.9-12.3 21-12.3 1.3 0 2.5.3 3.5.9zM81.3 74c-1.8 3.2-3.9 6.4-6.1 9.6-3.7.3-7.4.4-11.2.4-3.9 0-7.6-.1-11.2-.4-2.2-3.2-4.2-6.4-6-9.6-1.9-3.3-3.7-6.7-5.3-10 1.6-3.3 3.4-6.7 5.3-10 1.8-3.2 3.9-6.4 6.1-9.6 3.7-.3 7.4-.4 11.2-.4 3.9 0 7.6.1 11.2.4 2.2 3.2 4.2 6.4 6 9.6 1.9 3.3 3.7 6.7 5.3 10-1.7 3.3-3.4 6.6-5.3 10zm8.3-3.3c1.5 3.5 2.7 6.9 3.8 10.3-3.4.8-7 1.4-10.8 1.9 1.2-1.9 2.5-3.9 3.6-6 1.2-2.1 2.3-4.2 3.4-6.2zM64 97.8c-2.4-2.6-4.7-5.4-6.9-8.3 2.3.1 4.6.2 6.9.2 2.3 0 4.6-.1 6.9-.2-2.2 2.9-4.5 5.7-6.9 8.3zm-18.6-15c-3.8-.5-7.4-1.1-10.8-1.9 1.1-3.3 2.3-6.8 3.8-10.3 1.1 2 2.2 4.1 3.4 6.1 1.2 2.2 2.4 4.1 3.6 6.1zm-7-25.5c-1.5-3.5-2.7-6.9-3.8-10.3 3.4-.8 7-1.4 10.8-1.9-1.2 1.9-2.5 3.9-3.6 6-1.2 2.1-2.3 4.2-3.4 6.2zM64 30.2c2.4 2.6 4.7 5.4 6.9 8.3-2.3-.1-4.6-.2-6.9-.2-2.3 0-4.6.1-6.9.2 2.2-2.9 4.5-5.7 6.9-8.3zm22.2 21l-3.6-6c3.8.5 7.4 1.1 10.8 1.9-1.1 3.3-2.3 6.8-3.8 10.3-1.1-2.1-2.2-4.2-3.4-6.2zM31.7 35c-1.7-10.5-.3-17.9 3.8-20.3 1-.6 2.2-.9 3.5-.9 6 0 13.5 4.9 21 12.3-3.5 3.8-7 8.2-10.4 13-5.8.5-11.3 1.4-16.5 2.5-.6-2.3-1-4.5-1.4-6.6zM7 64c0-4.7 5.7-9.7 15.7-13.4 2-.8 4.2-1.5 6.4-2.1 1.6 5 3.6 10.3 6 15.6-2.4 5.3-4.5 10.5-6 15.5C15.3 75.6 7 69.6 7 64zm28.5 49.3c-4.1-2.4-5.5-9.8-3.8-20.3.3-2.1.8-4.3 1.4-6.6 5.2 1.2 10.7 2 16.5 2.5 3.4 4.8 6.9 9.1 10.4 13-7.4 7.3-14.9 12.3-21 12.3-1.3 0-2.5-.3-3.5-.9zM96.3 93c1.7 10.5.3 17.9-3.8 20.3-1 .6-2.2.9-3.5.9-6 0-13.5-4.9-21-12.3 3.5-3.8 7-8.2 10.4-13 5.8-.5 11.3-1.4 16.5-2.5.6 2.3 1 4.5 1.4 6.6zm9-15.6c-2 .8-4.2 1.5-6.4 2.1-1.6-5-3.6-10.3-6-15.6 2.4-5.3 4.5-10.5 6-15.5 13.8 4 22.1 10 22.1 15.6 0 4.7-5.8 9.7-15.7 13.4z" /></g></svg></span>React</dt><dd>React 18 com Vite, React Router e TanStack Query no portal regulatório, com gráficos em Recharts. Testes com Testing Library, MSW e Playwright.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="64" /><path fill="url(#nextjs-a)" d="M106.317 112.014 49.167 38.4H38.4v51.179h8.614v-40.24l52.54 67.884a64.216 64.216 0 0 0 6.763-5.209z" /><path fill="url(#nextjs-b)" d="M81.778 38.4h8.533v51.2h-8.533z" /><defs><linearGradient id="nextjs-a" x1="109" x2="144.5" y1="116.5" y2="160.5" gradientTransform="scale(.71111)" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient><linearGradient id="nextjs-b" x1="121" x2="120.799" y1="54" y2="106.875" gradientTransform="scale(.71111)" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient></defs></svg></span>Next.js</dt><dd>App Router com Server Actions na plataforma financeira (Next 16, React 19) e na de métricas (Next 15), com build standalone para Docker.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path d="M56.813 127.586c-1.903-.227-3.899-.52-4.434-.652a48.078 48.078 0 00-2.375-.5 36.042 36.042 0 01-2.703-.633c-4.145-1.188-4.442-1.285-7.567-2.563-2.875-1.172-8.172-3.91-9.984-5.156-.496-.344-.96-.621-1.031-.621-.07 0-1.23-.816-2.578-1.813-8.57-6.343-15.004-14.043-19.653-23.527-.8-1.629-1.453-3.074-1.453-3.21 0-.134-.144-.505-.32-.817-.363-.649-.88-2.047-1.297-3.492a20.047 20.047 0 00-.625-1.813c-.195-.46-.352-1.02-.352-1.246 0-.227-.195-.965-.433-1.645-.238-.675-.43-1.472-.43-1.77 0-.296-.187-1.32-.418-2.276C.598 73.492 0 67.379 0 63.953c0-3.422.598-9.535 1.16-11.894.23-.957.418-2 .418-2.32 0-.321.145-.95.32-1.4.18-.448.41-1.253.516-1.788.11-.535.36-1.457.563-2.055l.59-1.726c.433-1.293.835-2.387 1.027-2.813.11-.238.539-1.21.957-2.16.676-1.535 2.125-4.43 2.972-5.945.309-.555.426-.739 2.098-3.352 2.649-4.148 7.176-9.309 11.39-12.988 1.485-1.297 6.446-5.063 6.669-5.063.062 0 .53-.281 1.043-.625 1.347-.902 2.668-1.668 4.39-2.531a53.06 53.06 0 001.836-.953c.285-.164.82-.41 3.567-1.64.605-.27 1.257-.516 3.136-1.173.414-.144 1.246-.449 1.84-.672.598-.222 1.301-.406 1.563-.406.258 0 .937-.18 1.508-.402.57-.223 1.605-.477 2.304-.563.696-.082 1.621-.277 2.055-.43.43-.148 1.61-.34 2.621-.425a72.572 72.572 0 003.941-.465c2.688-.394 8.532-.394 11.192 0a75.02 75.02 0 003.781.445c.953.079 2.168.278 2.703.442.535.16 1.461.36 2.055.433.594.079 1.594.325 2.222.551.63.23 1.344.414 1.59.414s.754.137 1.125.309c.375.168 1.168.449 1.766.625.594.18 1.613.535 2.27.797.652.261 1.527.605 1.945.761.77.29 6.46 3.137 7.234 3.622 6.281 3.917 9.512 6.476 13.856 10.964 5.238 5.414 8.715 10.57 12.254 18.16.25.536.632 1.329.851 1.758.215.434.395.942.395 1.13 0 .19.18.76.402 1.269.602 1.383 1.117 2.957 1.36 4.16.12.59.343 1.32.495 1.621.153.3.332 1.063.403 1.688.07.624.277 1.648.453 2.269 1.02 3.531 1.527 13.934.91 18.535-.183 1.367-.39 3.02-.46 3.672-.118 1.117-.708 4.004-1.212 5.945l-.52 2.055c-.98 3.957-3.402 9.594-6.359 14.809-1.172 2.07-5.101 7.668-5.843 8.324-.067.058-.399.45-.735.863-.336.418-1.414 1.586-2.39 2.594-4.301 4.441-7.77 7.187-13.86 10.969-.722.449-6.847 3.441-7.992 3.906-.594.238-1.586.64-2.203.89-.613.247-1.297.454-1.512.458-.215.003-.781.195-1.258.425-.476.23-1.082.422-1.351.426-.266.004-1.043.192-1.727.418-.683.23-1.633.477-2.11.55-.476.075-1.495.278-2.269.45-.773.172-3.11.508-5.187.746a59.06 59.06 0 01-13.945-.031zm4.703-12.5c.3-.234.609-.7.691-1.027.18-.723 29.234-58.97 29.781-59.7.461-.617.504-1.605.082-1.953-.222-.187-3.004-.246-10.43-.234-5.57.012-10.253.016-10.406.012-.226-.008-.273-3.73-.25-19.672.016-10.817-.035-19.766-.113-19.89-.078-.126-.383-.227-.68-.227-.418 0-.613.18-.87.808-.485 1.168-1.825 3.82-8.348 16.485a3554.569 3554.569 0 00-4.055 7.89c-1.156 2.262-2.98 5.813-4.047 7.89a8751.248 8751.248 0 00-8.598 16.759c-4.933 9.636-5.53 10.785-5.742 11.039-.41.496-.633 1.64-.402 2.07.21.394.629.41 11.043.394 5.953-.007 10.863.024 10.914.07.137.141.086 37.31-.055 38.196-.093.582-.031.89.235 1.156.46.461.586.457 1.25-.066zm0 0" fill="#049688" /></svg></span>FastAPI</dt><dd>APIs dos serviços regulatórios e a plataforma de prestadores, esta com páginas em Jinja2 renderizadas no servidor e a permissão checada por dependência antes de ler formulário ou upload.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#fff" d="M59.41.188c28.286-1.965 47.043 11.882 57.768 28.748 5.375 8.458 10.655 21.297 10.677 34.497.027 14.34-4.62 26.753-10.677 35.865-6.229 9.363-14.281 17.1-24.365 22.176-16.863 8.489-40.423 8.722-55.856.55-17.184-9.104-30.401-22.098-35.315-44.63-1.97-9.015-2.195-20.668.545-30.664.646-2.343 1.815-4.814 2.738-7.117C9.374 28.532 16.943 18.896 26.28 12.232c3.754-2.676 8.308-5.34 12.32-7.116C43.599 2.904 52.013.698 59.41.188zm0 0" /><path d="M64.6 0a77.632 77.632 0 00-5.19.188C52.012.698 43.6 2.904 38.6 5.117c-4.012 1.774-8.566 4.44-12.321 7.115-9.336 6.664-16.905 16.3-21.354 27.38-.923 2.304-2.093 4.775-2.738 7.118-2.743 9.996-2.515 21.649-.545 30.664 4.914 22.532 18.131 35.526 35.32 44.63 15.427 8.172 38.988 7.939 55.851-.55 10.083-5.077 18.136-12.813 24.365-22.176 6.057-9.112 10.704-21.527 10.677-35.865-.023-13.2-5.3-26.044-10.677-34.497C107.124 13.12 90.013-.031 64.6 0zm.31 3.072c18.993-.022 33.828 8.963 43.235 19.292 2.656 2.92 5.31 5.816 7.116 8.762 3.346 5.45 5.486 11.89 7.121 18.07 6.115 23.117-3.076 45.042-14.514 56.946-8.545 8.897-19.037 14.915-32.854 17.521-15.547 2.937-30.462-.889-41.069-6.844C23.05 110.7 15.331 102.006 9.581 90.81 4.037 80.014 1.457 62.84 5.474 48.645c3.61-12.755 9.772-23.344 19.439-30.935 6.703-5.262 14.41-10.146 24.914-12.867 3.772-.98 7.258-1.388 11.227-1.643a59.322 59.322 0 013.855-.128zm-1.465 2.686a50.183 50.183 0 00-3.763.18C43.397 7.327 31.96 14.632 23.268 23.187 17.18 29.177 12.604 36.515 9.58 45.09c-4.44 12.584-4.167 27.438.821 40.246 4.256 10.919 11.223 19.732 21.082 26.554 9.266 6.418 22.567 11.394 37.509 10.133 18.194-1.539 31.508-10.875 40.246-21.632 2.234-2.751 4.457-5.86 5.75-9.582 1.266-2.678 1.885-4.501 2.461-5.473 2.426-5.438 3.715-11.178 4.11-17.526 1.214-19.521-6.299-34.769-16.703-45.173-5.033-5.034-11.223-9.57-18.616-12.322-6.708-2.493-14.18-4.642-22.796-4.558zm0 0" /><path fill="#fff" d="M64.298 4.9l-.304.305.585.584c.21 0 .414.009.62.013zm-4.427 4.783l-.022 5.165c-.007 2.874 1.627 4.211 4.242 4.22 2.615.011 4.317-1.283 4.33-4.256l.018-5.097-2.59-.01-.017 5.178c-.01 1.288-.675 1.89-1.706 1.886-1.024-.004-1.69-.638-1.688-1.965l.022-5.112-2.588-.009zm15.93 1.32l-.65 2.135 2.637.804-2.031 6.664 2.44.743 2.03-6.66 2.643.805.65-2.137-7.72-2.355zM49.08 11.8l-2.343.753-.897 10.017 2.554-.818.124-1.767 3.376-1.085 1.142 1.362 2.603-.835-6.56-7.626zm-.268 3.258l1.775 2.18-1.964.628zm41.6 1.28l-5.093 7.657 2.117 1.414 1.94-2.914 2.725 1.816-1.94 2.91 2.124 1.411 5.094-7.657-2.118-1.412-1.908 2.867-2.725-1.816 1.908-2.866zm-54.76 2.381c-.937.049-1.887.38-2.749 1.002-2.29 1.677-2.746 4.659-1.19 6.792l.017.023c1.556 2.134 4.5 2.601 6.792.932 2.294-1.677 2.751-4.66 1.195-6.793l-.018-.022a4.659 4.659 0 00-4.048-1.934zm-.053 2.422c.773 0 1.524.396 2.017 1.07l.014.016c.782 1.072.694 2.536-.44 3.367-1.126.821-2.585.453-3.367-.619l-.014-.023c-.782-1.072-.694-2.536.431-3.357a2.31 2.31 0 011.359-.454zm28.013 2.317l.387.387-4.355 4.36-3.615-3.613-.47.132 3.781 3.784-4.356 4.356-4.362-4.354 3.293-3.293-.897.29-2.694 2.699-1.31-1.31c-.146.056-.281.118-.427.18l1.433 1.432-4.355 4.356-2.862-2.857c-.124.076-.25.15-.374.229l2.933 2.932-4.356 4.356-3.491-3.486c-.106.092-.203.198-.307.295l3.494 3.495-4.36 4.355-3.346-3.344c-.088.11-.185.219-.273.33l3.32 3.319-4.362 4.355-2.435-2.435c-.07.131-.135.264-.206.396l2.343 2.343-4.36 4.36-.7-.703c-.057.15-.11.295-.162.439l.558.562-1.094 1.1c-.075.263-.14.537-.207.809l1.605-1.605 4.36 4.356-4.36 4.36-2.419-2.416c-.022.18-.03.369-.048.553l2.163 2.163-2.422 2.426c0 .207-.013.409-.013.616l2.739-2.74 4.36 4.361-4.36 4.356-2.638-2.636c.013.206.009.416.027.628l2.307 2.312-1.846 1.846c.026.176.061.338.093.514l2.057-2.062 4.36 4.36-4.36 4.358-.475-.47c.154.373.225.567.452 1.098l.023-.023 4.36 4.358-1.38 1.38c.078.123.154.246.237.365l1.441-1.443 4.36 4.356-1.95 1.953c.096.104.198.206.294.307l1.956-1.956 4.36 4.36-1.743 1.741c.112.088.236.167.35.255l1.693-1.696 4.36 4.36-.747.748c.132.07.264.135.395.206l.65-.655 1.887 1.886c.352.154.703.311 1.063.461l-2.645-2.647 4.36-4.36 4.356 4.36-3.57 3.57c.15.048.3.106.45.154l3.423-3.424 4.357 4.36-.686.687c.175.024.343.06.518.083l.47-.47.59.593c.22.022.443.04.664.056l-.954-.949 4.36-4.36 4.355 4.36-.877.884c.228-.023.452-.053.676-.08l.506-.5.404.4c.176-.023.351-.049.528-.075l-.63-.629 4.357-4.36 3.288 3.288c.15-.053.3-.102.448-.154l-3.432-3.433 4.355-4.361 4.361 4.361-2.198 2.194c.387-.177.77-.357 1.147-.546l1.35-1.35.422.423c.128-.075.264-.141.391-.21l-.51-.512 4.361-4.36 1.328 1.332c.112-.092.22-.184.328-.272l-1.358-1.358 4.36-4.36 1.46 1.459c.097-.106.19-.212.282-.317l-1.442-1.447 4.36-4.355.884.883c.075-.128.14-.26.216-.386l-.796-.8 2.237-2.239.03-.07c.212-.373.388-.765.582-1.147l-3.152 3.156-4.36-4.36 4.36-4.356 3.964 3.96c.062-.137.12-.28.18-.421l-3.84-3.843 4.354-4.355 1.68 1.679c.04-.169.071-.33.11-.497l-1.486-1.486 2.12-2.123c.03-.229.065-.462.091-.695l-2.514 2.514-4.356-4.355 4.355-4.361 2.74 2.743c.003-.198.026-.387.026-.58l-2.462-2.461 2.185-2.19-.07-.531-2.418 2.417-4.356-4.356 4.355-4.36 1.491 1.49a30.766 30.766 0 00-.25-.858l-.937-.937.475-.47c-.053-.149-.11-.294-.167-.443l-.61.615-4.357-4.36 2.22-2.22-.21-.396-2.313 2.316-4.356-4.36 3.235-3.235-.304-.304-3.235 3.236-4.36-4.356 3.248-3.249-.3-.303-3.247 3.248-4.36-4.356 3.046-3.046c-.124-.079-.238-.157-.365-.237l-2.98 2.98-4.361-4.355 1.564-1.566-.421-.184-1.446 1.446-3.05-3.051c-.278-.083-.559-.158-.837-.233l3.588 3.586-4.36 4.356-4.357-4.354 3.908-3.909c-.163-.039-.33-.075-.493-.114l-3.719 3.719-4.355-4.36.383-.383c-.2-.005-.4 0-.603 0l-.083.083-.084-.083c-.202-.005-.405-.005-.607-.005zm.69.69l4.361 4.36-4.36 4.356-4.356-4.354 4.354-4.362zm-13.978 4.659l4.356 4.361-4.356 4.356-4.36-4.356 4.36-4.36zm9.319 0l4.356 4.361-4.355 4.356-4.357-4.356 4.356-4.36zm9.318 0l4.36 4.361-4.36 4.356-4.355-4.356 4.355-4.36zm9.324 0l4.355 4.361-4.355 4.356-4.36-4.356 4.36-4.36zm-32.62 4.66l4.355 4.361-4.355 4.355-4.361-4.355zm9.319 0l4.355 4.361-1.42 1.42c.33-.17.676-.31 1.032-.425l.692-.692.444.442c.185-.026.372-.034.56-.045l-.7-.7 4.354-4.36 4.362 4.36-.701.698c.186.01.371.022.556.047l.443-.447.698.698c.348.11.686.244 1.01.408l-1.404-1.404 4.356-4.36 4.36 4.36-4.34 4.336c.158.31.293.632.402.969l.04.119 3.899 3.894-1.956 1.958.15.45 2.104-2.104 4.361 4.355-4.293 4.293.37 1.108 3.923 3.924-1.967 1.962.149.455 2.116-2.12 4.359 4.361-4.301 4.298.356 1.074 3.947 3.947-1.978 1.978.15.454 2.132-2.128 4.355 4.356-4.355 4.36-.143-.143c.034.293.023.58.02.869l.123-.124 4.355 4.356-4.355 4.36-3.07-3.069c-.12.081-.225.18-.35.252l3.117 3.117-4.361 4.36-4.355-4.355 2.199-2.2-.024.002c-.182 0-.36-.028-.54-.042l-1.94 1.936-4.355-4.36.967-.967a6.612 6.612 0 01-.208-.396l-1.063 1.064-4.356-4.36 3.21-3.212-.148-.457-3.365 3.37-4.357-4.361 1.407-1.407h-.606l-1.102 1.103L63.2 78.36h-.608L64 79.768l-4.355 4.36-2.854-2.852-.143.459 2.693 2.693-4.356 4.36-.653-.653a6.766 6.766 0 01-.22.383l.57.568-4.357 4.36-1.945-1.94a6.773 6.773 0 01-.714-.112l2.355 2.352-4.36 4.36-4.355-4.36 3.432-3.432c-.118-.082-.244-.156-.355-.245l-3.38 3.378-4.357-4.36 4.355-4.356.867.863c-.026-.209-.024-.422-.03-.635l-.533-.531.58-.581a6.932 6.932 0 01.146-.747l-1.029 1.028-4.356-4.36 4.355-4.356 2.596 2.591.146-.458-2.438-2.437 4.36-4.36.17.168.143-.453-.013-.014.026-.027.279-.885-.607.608-4.36-4.355 4.36-4.361 2.407 2.408.145-.461-2.25-2.245 4.325-4.326.28-.881-.245.243-4.36-4.36 4.36-4.356 2.217 2.217.146-.457-2.063-2.063 3.968-3.966c.12-.37.275-.72.45-1.058l-.059.061-4.36-4.356zm27.96 0L87.3 37.83l-4.355 4.355-4.361-4.355zm-41.94 4.66l4.358 4.36-4.356 4.356-4.361-4.355 4.36-4.362zm9.32 0l4.356 4.36-4.356 4.356-4.36-4.355zm27.961.004l4.355 4.356-4.36 4.36-4.355-4.36 4.36-4.355zm9.318 0l4.357 4.356-4.356 4.36-4.36-4.36 4.36-4.355zM60.996 39.78c-2.382 0-4.475 1.587-5.195 3.824L43.32 83.14c-.865 2.889.722 5.991 3.605 6.858a5.559 5.559 0 001.697.267 5.51 5.51 0 005.231-3.806l2.888-9.38H72.47l3.098 9.455c.752 2.307 2.888 3.74 5.192 3.74a5.7 5.7 0 001.736-.276c2.883-.941 4.4-4.045 3.464-6.928L72.83 43.53c-.721-2.232-2.889-3.749-5.195-3.749h-6.64zm-24.655 3.012l4.36 4.355-4.36 4.361-4.356-4.36zm9.323 0l4.356 4.355-4.355 4.361-4.361-4.36zm37.281 0l4.355 4.355-4.355 4.361-4.361-4.36 4.36-4.356zm9.318 0l4.356 4.355-4.355 4.361-4.362-4.36zM31.68 47.45l4.36 4.356-4.36 4.36-4.355-4.36 4.355-4.355zm9.32 0l4.36 4.356-4.36 4.36-4.356-4.36L41 47.451zm46.603 0l4.355 4.356-4.355 4.36-4.36-4.36 4.36-4.355zm9.319 0l4.356 4.356-4.356 4.36-4.361-4.36 4.36-4.355zm-60.584 4.66l4.36 4.356-4.36 4.36-4.354-4.359 4.355-4.356zm9.323 0l4.356 4.356-4.354 4.36-4.363-4.36zm37.282 0l4.355 4.356-4.362 4.36-4.353-4.355zm9.318 0l4.354 4.36-4.353 4.357-4.363-4.36 4.36-4.357zM31.68 56.77l4.36 4.357-4.36 4.36-4.355-4.36 4.355-4.356zm9.321 0l4.36 4.357-4.36 4.36-4.356-4.355L41 56.77zm46.603 0l4.354 4.362-4.355 4.354-4.36-4.354 4.361-4.361zm9.317 0l4.355 4.362-4.355 4.354-4.361-4.354 4.36-4.361zm-60.583 4.66l4.36 4.361-4.36 4.356-4.356-4.354zm55.921 0l4.357 4.361-4.354 4.356-4.363-4.354zm29.389.822c.004.209.007.41.007.617l.837.835.304-.304zM6.456 62.75l-2.59 2.598.295.298 2.297-2.29c0-.202-.006-.405 0-.606zm-2.31 3.16l-.306.305 2.834 2.824a31.08 31.08 0 01-.06-.658zm27.533.18l4.36 4.361-4.36 4.355-4.355-4.355zm9.32 0l4.361 4.361L41 74.805l-4.356-4.355 4.355-4.36zm46.604 0l4.354 4.361-4.355 4.355-4.36-4.355zm9.317 0l4.355 4.361-4.355 4.355-4.361-4.355 4.36-4.36zm26.455.907l-1.906 1.901-.05.66 2.253-2.259-.297-.304zM36.34 70.747l4.36 4.36-4.36 4.358-4.356-4.357zm55.922.005l4.356 4.356-4.355 4.357-4.362-4.357 4.36-4.355zm-60.58 4.66l4.36 4.356-4.36 4.36-4.356-4.36zm4.66 4.658l4.36 4.358-4.36 4.36-4.357-4.36 4.356-4.356zm27.96 0l4.355 4.358-4.354 4.36-4.361-4.36 4.36-4.356zm27.96 0l4.357 4.358-4.355 4.36-4.362-4.36 4.36-4.356zm-32.62 4.66L64 89.086l-4.355 4.36-4.362-4.36 4.36-4.355zm9.32 0l4.36 4.356-4.36 4.36-4.356-4.36 4.355-4.355zM54.983 89.39l4.355 4.357-4.355 4.36-4.362-4.36 4.362-4.356zm9.317 0l4.358 4.362-4.356 4.356-4.361-4.36 4.36-4.357zm9.32 0l4.36 4.362-4.36 4.356-4.356-4.356 4.356-4.36zm-13.978 4.66l4.356 4.361-4.355 4.355-4.362-4.355zm9.318 0l4.36 4.361-4.36 4.355-4.355-4.355zm25.412 4.212a5.39 5.39 0 00-.586.017 5.132 5.132 0 00-2.701 1.108c-2.228 1.758-2.573 4.76-.937 6.835l.017.018c1.64 2.074 4.598 2.43 6.827.672 2.229-1.762 2.572-4.76.932-6.835l-.018-.023a4.661 4.661 0 00-3.533-1.792zm-57.06 2.237l-4.73 7.89 2.185 1.315 1.771-2.954 2.804 1.679-1.766 2.954 2.184 1.31 4.73-7.891-2.185-1.31-1.798 2.998-2.809-1.679 1.799-2.998zm56.512.21c.767-.03 1.531.338 2.048.99l.017.022c.821 1.042.792 2.505-.304 3.367-1.103.874-2.572.558-3.393-.484l-.018-.017c-.822-1.042-.791-2.51.313-3.38.408-.321.874-.484 1.336-.498zm-9.847 3.874l-2.515.931-.048 1.767-3.328 1.231-1.2-1.305-2.563.95 6.888 7.326 2.307-.852.458-10.048zm-32.27 2.597l-1.815 6.726-2.663-.72-.581 2.157 7.79 2.102.58-2.155-2.664-.72 1.815-6.726zm14.181 1.688c-2.615.114-4.25 1.49-4.118 4.457l.224 5.095 2.584-.114-.228-5.173c-.053-1.289.588-1.921 1.612-1.966 1.024-.044 1.72.554 1.78 1.881l.226 5.109 2.583-.115-.224-5.16c-.127-2.876-1.828-4.128-4.439-4.014zm15.512.536l-.066 2.814-1.868-2.097 1.936-.717zm-21.763 12.604l1.262 1.26.303-.298-.905-.906c-.22-.013-.44-.04-.66-.056zm9.31.017c-.215.018-.427.026-.64.04l-.872.869.304.3z" /></svg></span>OAuth e OpenID Connect</dt><dd>Login pelo Google com Better Auth e lista de e-mails autorizados. Login corporativo por OIDC com Authlib, em authorization code com PKCE. Controle de acesso por papel, com negação por padrão.</dd></div></dl></div>
+        <div class="grupo" data-b="v"><h3>Dados</h3><dl><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path d="M93.809 92.112c.785-6.533.55-7.492 5.416-6.433l1.235.108c3.742.17 8.637-.602 11.513-1.938 6.191-2.873 9.861-7.668 3.758-6.409-13.924 2.873-14.881-1.842-14.881-1.842 14.703-21.815 20.849-49.508 15.543-56.287-14.47-18.489-39.517-9.746-39.936-9.52l-.134.025c-2.751-.571-5.83-.912-9.289-.968-6.301-.104-11.082 1.652-14.709 4.402 0 0-44.683-18.409-42.604 23.151.442 8.841 12.672 66.898 27.26 49.362 5.332-6.412 10.484-11.834 10.484-11.834 2.558 1.699 5.622 2.567 8.834 2.255l.249-.212c-.078.796-.044 1.575.099 2.497-3.757 4.199-2.653 4.936-10.166 6.482-7.602 1.566-3.136 4.355-.221 5.084 3.535.884 11.712 2.136 17.238-5.598l-.22.882c1.474 1.18 1.375 8.477 1.583 13.69.209 5.214.558 10.079 1.621 12.948 1.063 2.868 2.317 10.256 12.191 8.14 8.252-1.764 14.561-4.309 15.136-27.985" /><path d="M75.458 125.256c-4.367 0-7.211-1.689-8.938-3.32-2.607-2.46-3.641-5.629-4.259-7.522l-.267-.79c-1.244-3.358-1.666-8.193-1.916-14.419-.038-.935-.064-1.898-.093-2.919-.021-.747-.047-1.684-.085-2.664a18.8 18.8 0 01-4.962 1.568c-3.079.526-6.389.356-9.84-.507-2.435-.609-4.965-1.871-6.407-3.82-4.203 3.681-8.212 3.182-10.396 2.453-3.853-1.285-7.301-4.896-10.542-11.037-2.309-4.375-4.542-10.075-6.638-16.943-3.65-11.96-5.969-24.557-6.175-28.693C4.292 23.698 7.777 14.44 15.296 9.129 27.157.751 45.128 5.678 51.68 7.915c4.402-2.653 9.581-3.944 15.433-3.851 3.143.051 6.136.327 8.916.823 2.9-.912 8.628-2.221 15.185-2.139 12.081.144 22.092 4.852 28.949 13.615 4.894 6.252 2.474 19.381.597 26.651-2.642 10.226-7.271 21.102-12.957 30.57 1.544.011 3.781-.174 6.961-.831 6.274-1.295 8.109 2.069 8.607 3.575 1.995 6.042-6.677 10.608-9.382 11.864-3.466 1.609-9.117 2.589-13.745 2.377l-.202-.013-1.216-.107-.12 1.014-.116.991c-.311 11.999-2.025 19.598-5.552 24.619-3.697 5.264-8.835 6.739-13.361 7.709-1.544.33-2.947.474-4.219.474zm-9.19-43.671c2.819 2.256 3.066 6.501 3.287 14.434.028.99.054 1.927.089 2.802.106 2.65.355 8.855 1.327 11.477.137.371.26.747.39 1.146 1.083 3.316 1.626 4.979 6.309 3.978 3.931-.843 5.952-1.599 7.534-3.851 2.299-3.274 3.585-9.86 3.821-19.575l4.783.116-4.75-.57.14-1.186c.455-3.91.783-6.734 3.396-8.602 2.097-1.498 4.486-1.353 6.389-1.01-2.091-1.58-2.669-3.433-2.823-4.193l-.399-1.965 1.121-1.663c6.457-9.58 11.781-21.354 14.609-32.304 2.906-11.251 2.02-17.226 1.134-18.356-11.729-14.987-32.068-8.799-34.192-8.097l-.359.194-1.8.335-.922-.191c-2.542-.528-5.366-.82-8.393-.869-4.756-.08-8.593 1.044-11.739 3.431l-2.183 1.655-2.533-1.043c-5.412-2.213-21.308-6.662-29.696-.721-4.656 3.298-6.777 9.76-6.305 19.207.156 3.119 2.275 14.926 5.771 26.377 4.831 15.825 9.221 21.082 11.054 21.693.32.108 1.15-.537 1.976-1.529a270.708 270.708 0 0110.694-12.07l2.77-2.915 3.349 2.225c1.35.897 2.839 1.406 4.368 1.502l7.987-6.812-1.157 11.808c-.026.265-.039.626.065 1.296l.348 2.238-1.51 1.688-.174.196 4.388 2.025 1.836-2.301z" /><path fill="#336791" d="M115.731 77.44c-13.925 2.873-14.882-1.842-14.882-1.842 14.703-21.816 20.849-49.51 15.545-56.287C101.924.823 76.875 9.566 76.457 9.793l-.135.024c-2.751-.571-5.83-.911-9.291-.967-6.301-.103-11.08 1.652-14.707 4.402 0 0-44.684-18.408-42.606 23.151.442 8.842 12.672 66.899 27.26 49.363 5.332-6.412 10.483-11.834 10.483-11.834 2.559 1.699 5.622 2.567 8.833 2.255l.25-.212c-.078.796-.042 1.575.1 2.497-3.758 4.199-2.654 4.936-10.167 6.482-7.602 1.566-3.136 4.355-.22 5.084 3.534.884 11.712 2.136 17.237-5.598l-.221.882c1.473 1.18 2.507 7.672 2.334 13.557-.174 5.885-.29 9.926.871 13.082 1.16 3.156 2.316 10.256 12.192 8.14 8.252-1.768 12.528-6.351 13.124-13.995.422-5.435 1.377-4.631 1.438-9.49l.767-2.3c.884-7.367.14-9.743 5.225-8.638l1.235.108c3.742.17 8.639-.602 11.514-1.938 6.19-2.871 9.861-7.667 3.758-6.408z" /><path fill="#fff" d="M75.957 122.307c-8.232 0-10.84-6.519-11.907-9.185-1.562-3.907-1.899-19.069-1.551-31.503a1.59 1.59 0 011.64-1.55 1.594 1.594 0 011.55 1.639c-.401 14.341.168 27.337 1.324 30.229 1.804 4.509 4.54 8.453 12.275 6.796 7.343-1.575 10.093-4.359 11.318-11.46.94-5.449 2.799-20.951 3.028-24.01a1.593 1.593 0 011.71-1.472 1.597 1.597 0 011.472 1.71c-.239 3.185-2.089 18.657-3.065 24.315-1.446 8.387-5.185 12.191-13.794 14.037-1.463.313-2.792.453-4 .454zM31.321 90.466a6.71 6.71 0 01-2.116-.35c-5.347-1.784-10.44-10.492-15.138-25.885-3.576-11.717-5.842-23.947-6.041-27.922-.589-11.784 2.445-20.121 9.02-24.778 13.007-9.216 34.888-.44 35.813-.062a1.596 1.596 0 01-1.207 2.955c-.211-.086-21.193-8.492-32.768-.285-5.622 3.986-8.203 11.392-7.672 22.011.167 3.349 2.284 15.285 5.906 27.149 4.194 13.742 8.967 22.413 13.096 23.79.648.216 2.62.873 5.439-2.517A245.272 245.272 0 0145.88 73.046a1.596 1.596 0 012.304 2.208c-.048.05-4.847 5.067-10.077 11.359-2.477 2.979-4.851 3.853-6.786 3.853zm69.429-13.445a1.596 1.596 0 01-1.322-2.487c14.863-22.055 20.08-48.704 15.612-54.414-5.624-7.186-13.565-10.939-23.604-11.156-7.433-.16-13.341 1.738-14.307 2.069l-.243.099c-.971.305-1.716-.227-1.997-.849a1.6 1.6 0 01.631-2.025c.046-.027.192-.089.429-.176l-.021.006.021-.007c1.641-.601 7.639-2.4 15.068-2.315 11.108.118 20.284 4.401 26.534 12.388 2.957 3.779 2.964 12.485.019 23.887-3.002 11.625-8.651 24.118-15.497 34.277-.306.457-.81.703-1.323.703zm.76 10.21c-2.538 0-4.813-.358-6.175-1.174-1.4-.839-1.667-1.979-1.702-2.584-.382-6.71 3.32-7.878 5.208-8.411-.263-.398-.637-.866-1.024-1.349-1.101-1.376-2.609-3.26-3.771-6.078-.182-.44-.752-1.463-1.412-2.648-3.579-6.418-11.026-19.773-6.242-26.612 2.214-3.165 6.623-4.411 13.119-3.716C97.6 28.837 88.5 10.625 66.907 10.271c-6.494-.108-11.82 1.889-15.822 5.93-8.96 9.049-8.636 25.422-8.631 25.586a1.595 1.595 0 11-3.19.084c-.02-.727-.354-17.909 9.554-27.916C53.455 9.272 59.559 6.96 66.96 7.081c13.814.227 22.706 7.25 27.732 13.101 5.479 6.377 8.165 13.411 8.386 15.759.165 1.746-1.088 2.095-1.341 2.147l-.576.013c-6.375-1.021-10.465-.312-12.156 2.104-3.639 5.201 3.406 17.834 6.414 23.229.768 1.376 1.322 2.371 1.576 2.985.988 2.396 2.277 4.006 3.312 5.3.911 1.138 1.7 2.125 1.982 3.283.131.23 1.99 2.98 13.021.703 2.765-.57 4.423-.083 4.93 1.45.997 3.015-4.597 6.532-7.694 7.97-2.775 1.29-7.204 2.106-11.036 2.106zm-4.696-4.021c.35.353 2.101.962 5.727.806 3.224-.138 6.624-.839 8.664-1.786 2.609-1.212 4.351-2.567 5.253-3.492l-.5.092c-7.053 1.456-12.042 1.262-14.828-.577a6.162 6.162 0 01-.54-.401c-.302.119-.581.197-.78.253-1.58.443-3.214.902-2.996 5.105zm-45.562 8.915c-1.752 0-3.596-.239-5.479-.71-1.951-.488-5.24-1.957-5.19-4.37.057-2.707 3.994-3.519 5.476-3.824 5.354-1.103 5.703-1.545 7.376-3.67.488-.619 1.095-1.39 1.923-2.314 1.229-1.376 2.572-2.073 3.992-2.073.989 0 1.8.335 2.336.558 1.708.708 3.133 2.42 3.719 4.467.529 1.847.276 3.625-.71 5.006-3.237 4.533-7.886 6.93-13.443 6.93zm-7.222-4.943c.481.372 1.445.869 2.518 1.137 1.631.408 3.213.615 4.705.615 4.546 0 8.196-1.882 10.847-5.594.553-.774.387-1.757.239-2.274-.31-1.083-1.08-2.068-1.873-2.397-.43-.178-.787-.314-1.115-.314-.176 0-.712 0-1.614 1.009a41.146 41.146 0 00-1.794 2.162c-2.084 2.646-3.039 3.544-9.239 4.821-1.513.31-2.289.626-2.674.835zm12.269-7.36a1.596 1.596 0 01-1.575-1.354 8.218 8.218 0 01-.08-.799c-4.064-.076-7.985-1.82-10.962-4.926-3.764-3.927-5.477-9.368-4.699-14.927.845-6.037.529-11.366.359-14.229-.047-.796-.081-1.371-.079-1.769.003-.505.013-1.844 4.489-4.113 1.592-.807 4.784-2.215 8.271-2.576 5.777-.597 9.585 1.976 10.725 7.246 3.077 14.228.244 20.521-1.825 25.117-.385.856-.749 1.664-1.04 2.447l-.257.69c-1.093 2.931-2.038 5.463-1.748 7.354a1.595 1.595 0 01-1.335 1.819l-.244.02zM42.464 42.26l.062 1.139c.176 2.974.504 8.508-.384 14.86-.641 4.585.759 9.06 3.843 12.276 2.437 2.542 5.644 3.945 8.94 3.945h.068c.369-1.555.982-3.197 1.642-4.966l.255-.686c.329-.884.714-1.74 1.122-2.646 1.991-4.424 4.47-9.931 1.615-23.132-.565-2.615-1.936-4.128-4.189-4.627-4.628-1.022-11.525 2.459-12.974 3.837zm9.63-.677c-.08.564 1.033 2.07 2.485 2.271 1.449.203 2.689-.975 2.768-1.539.079-.564-1.033-1.186-2.485-1.388-1.451-.202-2.691.092-2.768.656zm2.818 2.826l-.407-.028c-.9-.125-1.81-.692-2.433-1.518-.219-.29-.576-.852-.505-1.354.101-.736.999-1.177 2.4-1.177.313 0 .639.023.967.069.766.106 1.477.327 2.002.62.91.508.977 1.075.936 1.368-.112.813-1.405 2.02-2.96 2.02zm-2.289-2.732c.045.348.907 1.496 2.029 1.651l.261.018c1.036 0 1.81-.815 1.901-1.082-.096-.182-.762-.634-2.025-.81a5.823 5.823 0 00-.821-.059c-.812 0-1.243.183-1.345.282zm43.605-1.245c.079.564-1.033 2.07-2.484 2.272-1.45.202-2.691-.975-2.771-1.539-.076-.564 1.036-1.187 2.486-1.388 1.45-.203 2.689.092 2.769.655zm-2.819 2.56c-1.396 0-2.601-1.086-2.7-1.791-.115-.846 1.278-1.489 2.712-1.688.316-.044.629-.066.93-.066 1.238 0 2.058.363 2.14.949.053.379-.238.964-.739 1.492-.331.347-1.026.948-1.973 1.079l-.37.025zm.943-3.013c-.276 0-.564.021-.856.061-1.441.201-2.301.779-2.259 1.089.048.341.968 1.332 2.173 1.332l.297-.021c.787-.109 1.378-.623 1.66-.919.443-.465.619-.903.598-1.052-.028-.198-.56-.49-1.613-.49zm3.965 32.843a1.594 1.594 0 01-1.324-2.483c3.398-5.075 2.776-10.25 2.175-15.255-.257-2.132-.521-4.337-.453-6.453.07-2.177.347-3.973.614-5.71.317-2.058.617-4.002.493-6.31a1.595 1.595 0 113.186-.172c.142 2.638-.197 4.838-.525 6.967-.253 1.643-.515 3.342-.578 5.327-.061 1.874.178 3.864.431 5.97.64 5.322 1.365 11.354-2.691 17.411a1.596 1.596 0 01-1.328.708z" /></svg></span>PostgreSQL</dt><dd>Banco dos projetos maiores. Migrações em SQL, um papel para migrar e outro, sem DDL, para a aplicação, histórico de antes e depois em jsonb e backup diário cifrado.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#EA1B22" d="M55.387 66.469h8.333l-4.407-7.09-8.088 12.819h-3.681L57.382 56.8a2.324 2.324 0 011.931-.998c.765 0 1.478.363 1.892.972l9.876 15.424H67.4l-1.736-2.865h-8.438l-1.839-2.864zm38.235 2.864V55.958h-3.123v14.685c0 .402.156.791.454 1.089.298.298.7.466 1.141.466h14.244l1.841-2.865H93.622zm-51.677-2.397c3.033 0 5.496-2.449 5.496-5.482s-2.462-5.496-5.496-5.496H28.28v16.241h3.123V58.822h10.335c1.452 0 2.618 1.18 2.618 2.631s-1.167 2.631-2.618 2.631l-8.806-.013 9.324 8.127h4.538l-6.274-5.263h1.425zM9.059 72.198c-4.483 0-8.122-3.629-8.122-8.114s3.638-8.127 8.122-8.127h9.439c4.485 0 8.121 3.643 8.121 8.127s-3.636 8.114-8.121 8.114H9.059zm9.229-2.865a5.25 5.25 0 005.258-5.249 5.262 5.262 0 00-5.258-5.263H9.267a5.262 5.262 0 00-5.256 5.263 5.25 5.25 0 005.256 5.249h9.021zm59.314 2.865c-4.484 0-8.126-3.629-8.126-8.114s3.642-8.127 8.126-8.127h11.212l-1.829 2.864H77.81a5.267 5.267 0 00-5.264 5.263c0 2.903 2.36 5.249 5.264 5.249h11.263l-1.84 2.865h-9.631zm38.197-2.865a5.25 5.25 0 01-5.055-3.824h13.35l1.84-2.864h-15.19a5.266 5.266 0 015.055-3.824h9.163l1.854-2.864h-11.225c-4.484 0-8.126 3.643-8.126 8.127s3.642 8.114 8.126 8.114h9.631l1.841-2.865h-11.264" /></svg></span>Oracle</dt><dd>Banco de origem do sistema regulatório, acessado com oracledb. Mantive DDL e adaptadores em paridade com o PostgreSQL, com um teste de paridade na esteira.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#333" d="M9.394 72.999c-.759-.121-2.701-.607-4.31-1.047l-2.93-.82 1.503-2.762 1.502-2.762-1.214-1.503C2.23 61.98.015 57.322 0 55.82c-.016-3.507 4.536-8.59 10.121-11.321 3.84-1.882 6.89-1.927 10.714-.136l2.883 1.35.835-1.199c.454-.653.834-1.517.834-1.897 0-.38.38-.713.835-.713.455 0 .834.12.834.257 0 .335-3.353 8.802-3.565 9.014-.092.09-1.003-.333-2.035-.94-2.913-1.716-6.57-2.854-9.408-2.93-6.6-.167-8.893 6.284-4.233 11.928l1.638 1.989 4.477-3.628c5.023-4.051 5.6-4.143 9.515-1.44 4.4 3.034 4.476 7.647.226 12.472-3.763 4.295-7.631 5.48-14.279 4.37zm11.26-4.628c2.184-1.714 2.033-4.887-.335-7.406-2.974-3.156-3.898-3.02-9.134 1.35-5.206 4.34-5.236 4.174.986 6.162 4.112 1.335 6.692 1.29 8.483-.106zm42.277 16.722c-1.488-.546-5.494-2.2-8.923-3.687-9.257-4.037-10.562-4.113-13.324-.759-.637.774-1.335 1.26-1.532 1.063-.593-.593 1.168-3.43 3.293-5.296 1.729-1.518 2.305-1.73 4.219-1.518 1.213.136 5.25 1.548 8.967 3.126 8.392 3.566 10.85 4.325 14.053 4.325 3.899 0 5.903-2.731 4.673-6.358-.303-.91-.213-1.215.395-1.215 1.137 0 1.715 4.25.896 6.693-.35 1.046-1.367 2.533-2.262 3.277-1.336 1.123-2.185 1.366-4.69 1.35-1.684-.014-4.278-.454-5.766-1zM41.307 72.12c-3.445-1.61-6.556-4.675-8.347-8.256-2.867-5.736-1.988-9.408 3.445-14.37 4.567-4.174 8.301-5.798 13.325-5.798 3.625 0 4.4.198 6.75 1.639 5.57 3.445 6.951 10.016 3.598 17.177-3.93 8.408-12.231 12.642-18.771 9.606zm11.533-3.992c2.579-1.275 4.355-7.163 3.626-12.05-.91-6.023-9.059-10.136-15.038-7.586-6.146 2.625-6.237 9.62-.197 15.918 4.218 4.416 7.845 5.57 11.609 3.718zm11.7 5.099c0-.259.955-.713 2.139-1.002l2.14-.532.455-7.707c.5-8.529.135-16.921-.79-18.043-.334-.396-1.35-.882-2.275-1.093-3.763-.835-1.26-1.412 6.04-1.412 7.299 0 9.62.532 6.145 1.412-2.99.744-3.005.789-3.005 12.959 0 6.752.243 11.837.592 12.489.486.91 1.214 1.107 4.006 1.107 5.766 0 7.754-1.365 9.318-6.419.47-1.516 1.684-1.243 1.259.29-.198.712-.515 2.881-.713 4.855l-.364 3.566H77.013c-6.86 0-12.473-.212-12.473-.47z" /><path fill="#ca2727" d="M92.87 72.862c0-.454.441-.91 1.169-1.259.972-.455 1.608-1.411 3.915-5.918 3.657-7.131 9.424-19.378 9.97-21.215.424-1.396.516-1.471 2.094-1.653.91-.106 1.669-.167 1.684-.137.015.03 1.275 2.791 2.808 6.146 1.518 3.353 4.568 9.727 6.783 14.158 3.703 7.45 4.113 8.118 5.357 8.724.759.365 1.35.927 1.35 1.26 0 .531-.652.592-6.266.592-5.63 0-6.268-.06-6.268-.606 0-.364.486-.759 1.259-1.018.714-.227 1.26-.652 1.26-.97 0-.304-.744-2.307-1.655-4.446l-1.653-3.9h-12.535l-1.198 2.64c-2.247 4.947-2.292 6.116-.198 6.676 1.048.289 1.336.517 1.214.987-.136.547-.683.622-4.628.622-4.234.031-4.462 0-4.462-.683zm20.547-12.276c.212-.379-4.507-10.683-4.946-10.79-.32-.09-5.206 9.986-5.206 10.744 0 .38 9.925.425 10.152.046z" /></svg></span>SQLAlchemy</dt><dd>ORM tipado da versão 2 na plataforma de prestadores, com tipos portáveis entre SQLite, PostgreSQL e Oracle e atualização condicional na aprovação em duas etapas.</dd></div><div><dt><span class="logo escuro" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#c5f74f" d="M62.663 30.622a5.67 5.67 0 0 0-5.004 2.841l-18.04 31.48a5.523 5.523 0 0 0 2.105 7.584a5.67 5.67 0 0 0 7.669-2.127L67.43 38.923a5.523 5.523 0 0 0-2.103-7.585a5.6 5.6 0 0 0-2.665-.716m59.832.002a5.67 5.67 0 0 0-5.005 2.84l-18.04 31.48a5.523 5.523 0 0 0 2.104 7.585a5.67 5.67 0 0 0 7.667-2.127l18.042-31.48a5.523 5.523 0 0 0-2.105-7.584a5.6 5.6 0 0 0-2.663-.714M23.78 54.758a5.67 5.67 0 0 0-5.003 2.841L.738 89.08a5.523 5.523 0 0 0 2.103 7.584c2.698 1.508 6.131.555 7.668-2.127L28.55 63.06a5.523 5.523 0 0 0-2.104-7.585a5.6 5.6 0 0 0-2.664-.716m59.82 0a5.67 5.67 0 0 0-5.003 2.841l-18.04 31.48a5.523 5.523 0 0 0 2.103 7.584c2.698 1.508 6.132.555 7.669-2.127L88.37 63.06a5.523 5.523 0 0 0-2.103-7.585a5.6 5.6 0 0 0-2.665-.716" /></svg></span>Drizzle</dt><dd>ORM em TypeScript da plataforma financeira, com migrações SQL versionadas e checagem otimista de versão em cada gravação.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#130754" d="M46.236 7.567h13.99v29.047h-13.99Zm0 59.668h13.99V96.28h-13.99Z" /><path fill="#ffca00" d="M46.236 45.092h13.99v13.705h-13.99Z" /><path fill="#130754" d="M23.763 31.446h13.989V128h-13.99ZM68.245 91.2h13.99v29.046h-13.99Zm0-59.72h13.99v29.047h-13.99Z" /><path fill="#e70488" d="M68.245 69.011h13.99v13.705h-13.99Z" /><path fill="#130754" d="M90.248 0h13.99v96.554h-13.99Z" /></svg></span>pandas</dt><dd>Leitura e padronização das bases públicas na coleta do projeto regulatório, e análise de dados na faculdade.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 256 342"><defs><linearGradient id="powerbi-SVGCdghnblF" x1="42.593%" x2="57.245%" y1="0%" y2="93.174%"><stop offset="0%" stop-color="#e6ad10" /><stop offset="100%" stop-color="#c87e0e" /></linearGradient><linearGradient id="powerbi-SVG5tapKdof" x1="40.122%" x2="62.028%" y1="0%" y2="95.592%"><stop offset="0%" stop-color="#f6d751" /><stop offset="100%" stop-color="#e6ad10" /></linearGradient><linearGradient id="powerbi-SVGRvjwscVp" x1="27.774%" x2="55.012%" y1="0%" y2="96.828%"><stop offset="0%" stop-color="#f9e589" /><stop offset="100%" stop-color="#f6d751" /></linearGradient><path id="powerbi-SVGvAvgNc4T" d="M142.222 14.222C142.222 6.368 148.59 0 156.444 0h85.334C249.632 0 256 6.368 256 14.222v312.89c0 7.854-6.368 14.221-14.222 14.221H14.222C6.368 341.333 0 334.966 0 327.111V184.89c0-7.855 6.368-14.222 14.222-14.222h56.89V99.556c0-7.855 6.367-14.223 14.222-14.223h56.888z" /></defs><mask id="powerbi-SVGvCV5wclL" fill="#fff"><use href="#powerbi-SVGvAvgNc4T" /></mask><path fill="url(#powerbi-SVGCdghnblF)" d="M256 0v341.333H142.222V0z" mask="url(#powerbi-SVGvCV5wclL)" /><path fill-opacity=".2" d="M184.889 100.978v241.778H71.11v-256h99.556c7.854 0 14.222 6.367 14.222 14.222" mask="url(#powerbi-SVGvCV5wclL)" /><path fill-opacity=".18" d="M184.889 106.667v241.777H71.11v-256h99.556c7.854 0 14.222 6.368 14.222 14.223" mask="url(#powerbi-SVGvCV5wclL)" /><path fill="url(#powerbi-SVG5tapKdof)" d="M184.889 99.556v241.777H71.11v-256h99.556c7.854 0 14.222 6.368 14.222 14.223" mask="url(#powerbi-SVGvCV5wclL)" /><path fill="url(#powerbi-SVGRvjwscVp)" d="M0 170.667v170.666h113.778V184.89c0-7.855-6.368-14.222-14.222-14.222z" mask="url(#powerbi-SVGvCV5wclL)" /></svg></span>Power BI</dt><dd>Painéis do projeto regulatório e um painel de dados públicos de saúde na disciplina de Engenharia de Dados.</dd></div></dl></div>
+        <div class="grupo" data-b="v"><h3>Inteligência artificial</h3><dl><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 256 257"><path fill="#d97757" d="m50.228 170.321l50.357-28.257l.843-2.463l-.843-1.361h-2.462l-8.426-.518l-28.775-.778l-24.952-1.037l-24.175-1.296l-6.092-1.297L0 125.796l.583-3.759l5.12-3.434l7.324.648l16.202 1.101l24.304 1.685l17.629 1.037l26.118 2.722h4.148l.583-1.685l-1.426-1.037l-1.101-1.037l-25.147-17.045l-27.22-18.017l-14.258-10.37l-7.713-5.25l-3.888-4.925l-1.685-10.758l7-7.713l9.397.649l2.398.648l9.527 7.323l20.35 15.75L94.817 91.9l3.889 3.24l1.555-1.102l.195-.777l-1.75-2.917l-14.453-26.118l-15.425-26.572l-6.87-11.018l-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0l10.63 1.426l4.472 3.888l6.61 15.101l10.694 23.786l16.591 32.34l4.861 9.592l2.592 8.879l.973 2.722h1.685v-1.556l1.36-18.211l2.528-22.36l2.463-28.776l.843-8.1l4.018-9.722l7.971-5.25l6.222 2.981l5.12 7.324l-.713 4.73l-3.046 19.768l-5.962 30.98l-3.889 20.739h2.268l2.593-2.593l10.499-13.934l17.628-22.036l7.778-8.749l9.073-9.657l5.833-4.601h11.018l8.1 12.055l-3.628 12.443l-11.342 14.388l-9.398 12.184l-13.48 18.147l-8.426 14.518l.778 1.166l2.01-.194l30.46-6.481l16.462-2.982l19.637-3.37l8.88 4.148l.971 4.213l-3.5 8.62l-20.998 5.184l-24.628 4.926l-36.682 8.685l-.454.324l.519.648l16.526 1.555l7.065.389h17.304l32.21 2.398l8.426 5.574l5.055 6.805l-.843 5.184l-12.962 6.611l-17.498-4.148l-40.83-9.721l-14-3.5h-1.944v1.167l11.666 11.406l21.387 19.314l26.767 24.887l1.36 6.157l-3.434 4.86l-3.63-.518l-23.526-17.693l-9.073-7.972l-20.545-17.304h-1.36v1.814l4.73 6.935l25.017 37.59l1.296 11.536l-1.814 3.76l-6.481 2.268l-7.13-1.297l-14.647-20.544l-15.1-23.138l-12.185-20.739l-1.49.843l-7.194 77.448l-3.37 3.953l-7.778 2.981l-6.48-4.925l-3.436-7.972l3.435-15.749l4.148-20.544l3.37-16.333l3.046-20.285l1.815-6.74l-.13-.454l-1.49.194l-15.295 20.999l-23.267 31.433l-18.406 19.702l-4.407 1.75l-7.648-3.954l.713-7.064l4.277-6.286l25.47-32.405l15.36-20.092l9.917-11.6l-.065-1.686h-.583L44.07 198.125l-12.055 1.555l-5.185-4.86l.648-7.972l2.463-2.593l20.35-13.999z" /></svg></span>Claude Code</dt><dd>Hooks de SessionStart, PreToolUse e Stop, skills, subagentes e regras por área. Empacotei essa configuração como plugin para o time.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 256 285"><path d="M184.913 14.498c11.45 11.45 16.119 27.115 14.005 42.002c14.886-2.115 30.551 2.554 42.005 14.008l.578.578c19.332 19.331 19.332 50.674 0 70.005L140.199 242.394a3.3 3.3 0 0 0 0 4.665l20.802 20.802c3.866 3.867 3.866 10.135 0 14.002c-3.867 3.866-10.136 3.866-14.002 0l-20.8-20.803c-9.022-9.02-9.022-23.647 0-32.668L227.5 127.09c11.6-11.599 11.6-30.404-.005-42.008l-.577-.578c-11.455-11.454-29.937-11.597-41.567-.43l-.438.43l-84.59 84.59c-3.866 3.866-10.134 3.866-14 0c-3.867-3.867-3.867-10.135 0-14.001l84.589-84.59c11.6-11.6 11.6-30.404 0-42.004c-11.598-11.598-30.404-11.598-42.003 0L16.901 140.509c-3.867 3.866-10.135 3.866-14.001 0c-3.867-3.866-3.867-10.135 0-14.001L114.908 14.499c19.332-19.332 50.675-19.332 70.005 0m-28.001 28.003c3.866 3.866 3.866 10.134 0 14l-82.84 82.84c-11.6 11.599-11.6 30.404 0 42.004c11.598 11.598 30.404 11.598 42.003 0l82.84-82.84c3.866-3.866 10.134-3.866 14 0c3.867 3.866 3.867 10.135 0 14l-82.84 82.841c-19.33 19.33-50.673 19.33-70.005 0c-19.33-19.333-19.33-50.675 0-70.006l82.84-82.84c3.867-3.866 10.135-3.866 14.002 0" /></svg></span>MCP</dt><dd>Servidor com o SDK oficial em TypeScript: 34 ferramentas, Streamable HTTP sem sessão, OAuth e recibo de uso único antes de qualquer gravação.</dd></div><div><dt><span class="logo mono" aria-hidden="true">RAG</span>RAG</dt><dd>PDFs lidos com Azure AI Document Intelligence, agente que busca em rodadas no catálogo, nos trechos e no documento, filtro de permissão antes da pontuação, citação conferida literalmente em código e recusa tipada quando não há fonte. As perguntas de avaliação rodam na esteira.</dd></div><div class="dois"><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 256 256"><path d="M142.391 152.139a80.37 80.37 0 0 1 56.797 23.527L256 232.471A80.4 80.4 0 0 1 199.195 256a80.38 80.38 0 0 1-56.804-23.528l-56.805-56.805a80.4 80.4 0 0 1 56.805-23.527m-61.923 23.394v80.333a80.4 80.4 0 0 1-56.805-23.528A80.4 80.4 0 0 1 .13 175.533zM23.526 0L80.33 56.799a80.4 80.4 0 0 1 23.526 56.806A80.36 80.36 0 0 1 80.33 170.41l-56.804-56.799A80.4 80.4 0 0 1 0 56.806A80.4 80.4 0 0 1 23.526 0m140.783 68.152a80.36 80.36 0 0 1 56.812 23.526l-56.812 56.814l-56.804-56.806a80.37 80.37 0 0 1 56.804-23.534" /></svg></span><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#1c3c3c" d="M5 19h5a5 5 0 1 1-5-5Zm14-5a5 5 0 1 1-5 5h5Zm-9-9a5 5 0 1 0-5 5V5Zm9 0v5a5 5 0 1 0-5-5Z" /></svg></span>LangChain e LangGraph</dt><dd>No meu primeiro projeto, para organizar por assunto os agentes que consultam documentos.</dd></div></dl></div>
+        <div class="grupo" data-b="v"><h3>Automação e integração</h3><dl><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 256 135"><path fill="#ea4b71" d="M229.053 53.895c-12.557 0-23.107-8.588-26.099-20.21h-30.886a13.474 13.474 0 0 0-13.29 11.258l-1.107 6.645a26.9 26.9 0 0 1-8.757 15.78a26.9 26.9 0 0 1 8.757 15.78l1.107 6.646a13.474 13.474 0 0 0 13.29 11.259h3.939c2.992-11.623 13.542-20.21 26.098-20.21c14.883 0 26.948 12.064 26.948 26.946s-12.065 26.948-26.948 26.948c-12.556 0-23.107-8.588-26.098-20.21h-3.939c-13.173 0-24.415-9.524-26.58-22.518l-1.108-6.645a13.474 13.474 0 0 0-13.29-11.259h-10.676c-2.99 11.623-13.542 20.21-26.098 20.21c-12.557 0-23.107-8.587-26.099-20.21H53.046c-2.992 11.623-13.542 20.21-26.099 20.21C12.065 94.316 0 82.252 0 67.369s12.065-26.947 26.947-26.947c12.557 0 23.107 8.588 26.099 20.21h15.171c2.992-11.622 13.542-20.21 26.099-20.21c12.556 0 23.107 8.588 26.098 20.21h10.676a13.474 13.474 0 0 0 13.29-11.258l1.107-6.645c2.166-12.994 13.408-22.517 26.581-22.517h30.886C205.945 8.588 216.496 0 229.053 0C243.935 0 256 12.065 256 26.947s-12.065 26.948-26.947 26.948m0-13.474c7.441 0 13.473-6.032 13.473-13.474c0-7.441-6.032-13.473-13.473-13.473s-13.474 6.032-13.474 13.473s6.032 13.474 13.474 13.474M26.947 80.842c7.442 0 13.474-6.032 13.474-13.474c0-7.44-6.032-13.473-13.474-13.473c-7.441 0-13.473 6.032-13.473 13.473s6.032 13.474 13.473 13.474m80.842-13.474c0 7.442-6.032 13.474-13.473 13.474S80.842 74.81 80.842 67.368c0-7.44 6.032-13.473 13.474-13.473c7.441 0 13.473 6.032 13.473 13.473m107.79 40.421c0 7.442-6.032 13.474-13.474 13.474c-7.441 0-13.473-6.032-13.473-13.474c0-7.441 6.032-13.473 13.473-13.473s13.474 6.032 13.474 13.473" /></svg></span>n8n</dt><dd>Fluxos com Schedule Trigger e Webhook, Google Sheets, IF e Switch, HTTP Request, nó Code e nó AI Agent. Com eles automatizei os avisos do RH.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#34a853" d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6zm1.363 10.636h-3.41v1.91h3.41zm0 3.273h-3.41v1.91h3.41zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z" /></svg></span>Google Sheets</dt><dd>Origem dos dados das automações do RH, lida pelos fluxos do n8n e, na plataforma, em Python com gspread.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path d="M27.255 80.719c0 7.33-5.978 13.317-13.309 13.317C6.616 94.036.63 88.049.63 80.719s5.987-13.317 13.317-13.317h13.309zm6.709 0c0-7.33 5.987-13.317 13.317-13.317s13.317 5.986 13.317 13.317v33.335c0 7.33-5.986 13.317-13.317 13.317-7.33 0-13.317-5.987-13.317-13.317zm0 0" fill="#de1c59" /><path d="M47.281 27.255c-7.33 0-13.317-5.978-13.317-13.309C33.964 6.616 39.951.63 47.281.63s13.317 5.987 13.317 13.317v13.309zm0 6.709c7.33 0 13.317 5.987 13.317 13.317s-5.986 13.317-13.317 13.317H13.946C6.616 60.598.63 54.612.63 47.281c0-7.33 5.987-13.317 13.317-13.317zm0 0" fill="#35c5f0" /><path d="M100.745 47.281c0-7.33 5.978-13.317 13.309-13.317 7.33 0 13.317 5.987 13.317 13.317s-5.987 13.317-13.317 13.317h-13.309zm-6.709 0c0 7.33-5.987 13.317-13.317 13.317s-13.317-5.986-13.317-13.317V13.946C67.402 6.616 73.388.63 80.719.63c7.33 0 13.317 5.987 13.317 13.317zm0 0" fill="#2eb57d" /><path d="M80.719 100.745c7.33 0 13.317 5.978 13.317 13.309 0 7.33-5.987 13.317-13.317 13.317s-13.317-5.987-13.317-13.317v-13.309zm0-6.709c-7.33 0-13.317-5.987-13.317-13.317s5.986-13.317 13.317-13.317h33.335c7.33 0 13.317 5.986 13.317 13.317 0 7.33-5.987 13.317-13.317 13.317zm0 0" fill="#ebb02e" /></svg></span>Slack</dt><dd>Avisos internos pela API: busca do usuário pelo e-mail e mensagem direta ou em canal.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 256 156"><path fill="#f62b54" d="M31.846 153.489a31.97 31.97 0 0 1-27.86-16.167a30.91 30.91 0 0 1 .875-31.823l57.373-90.096A31.99 31.99 0 0 1 90.556.015a31.93 31.93 0 0 1 27.41 16.896c5.349 10.113 4.68 22.28-1.725 31.774L58.904 138.78a31.98 31.98 0 0 1-27.058 14.709" /><path fill="#fc0" d="M130.256 153.488c-11.572 0-22.22-6.187-27.812-16.13a30.81 30.81 0 0 1 .875-31.737l57.264-89.89A31.94 31.94 0 0 1 188.93.016c11.669.255 22.244 6.782 27.592 16.993a30.81 30.81 0 0 1-2.066 31.92l-57.252 89.889a31.93 31.93 0 0 1-26.948 14.671" /><ellipse cx="226.466" cy="125.324" fill="#00ca72" rx="29.538" ry="28.918" /></svg></span>monday</dt><dd>API GraphQL com httpx. O robô grava só as células que mudaram, usa chave de idempotência ao criar e para sozinho se as mudanças passarem da metade do quadro.</dd></div></dl></div>
+        <div class="grupo" data-b="v"><h3>Testes e publicação</h3><dl><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path d="M31.512 30.398h61.304a3.006 3.006 0 010 6.012H31.512a3.007 3.007 0 01-3.004-3.004 3.008 3.008 0 013.004-3.008zm0 0" fill="#696969" /><path d="M32.047 24.32H44.37v2.844H32.047zm0 0" fill="#009fe3" /><path d="M48.168 24.32h12.324v2.844H48.168zm0 0" fill="#c7d302" /><path d="M64.07 24.32h12.328v2.844H64.07zm0 0" fill="#f07e16" /><path d="M79.91 24.32h12.324v2.844H79.91zm0 15.22h12.324v20.835H79.91zm0 0" fill="#df2815" /><path d="M64.07 39.54h12.352v33.847H64.07zm0 0" fill="#f07e16" /><path d="M48.168 39.54h12.324v50.698H48.168zm0 0" fill="#c7d302" /><path d="M32.047 39.54H44.37v61.792H32.047zm0 0" fill="#009fe3" /></svg></span>pytest</dt><dd>Mais de 2.000 testes no robô do quadro, 1.300 no projeto regulatório e 600 na plataforma de prestadores, com integração contra Oracle e PostgreSQL em contêiner.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path d="m96.058 40.82-30.6 44.244a2.635 2.635 0 0 1-4.339-.007 2.607 2.607 0 0 1-.451-1.601l1.225-24.428-19.772-4.192a2.628 2.628 0 0 1-1.891-1.59 2.603 2.603 0 0 1 .278-2.451l30.6-44.244a2.632 2.632 0 0 1 3.009-.998 2.621 2.621 0 0 1 1.33 1.005c.322.47.48 1.032.451 1.601l-1.224 24.428 19.77 4.192c.423.09.817.282 1.147.56a2.605 2.605 0 0 1 .467 3.48Z" fill="#FCC72B" /><path d="M64.013 122.185a6.19 6.19 0 0 1-4.382-1.815L30.717 91.458a6.195 6.195 0 0 1 4.384-10.565 6.198 6.198 0 0 1 4.378 1.803l24.534 24.53 53.446-53.444a6.195 6.195 0 0 1 8.762 8.762L68.393 120.37a6.175 6.175 0 0 1-4.38 1.815Z" fill="#729B1B" /><path d="M63.988 122.185c.814 0 1.62-.159 2.371-.47a6.191 6.191 0 0 0 2.01-1.345l28.914-28.912a6.193 6.193 0 0 0-.012-8.75 6.197 6.197 0 0 0-8.75-.012l-24.533 24.53L10.54 53.782a6.196 6.196 0 0 0-8.762 8.762l57.828 57.826a6.176 6.176 0 0 0 4.38 1.815Z" fill="#729B1B" fill-opacity=".5" /></svg></span>Vitest</dt><dd>Mais de 1.800 testes na plataforma financeira, com PGlite, um PostgreSQL que roda em memória, copiado para cada teste.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill-rule="evenodd" clip-rule="evenodd" fill="#3A4D54" d="M73.8 50.8h11.3v11.5h5.7c2.6 0 5.3-.5 7.8-1.3 1.2-.4 2.6-1 3.8-1.7-1.6-2.1-2.4-4.7-2.6-7.3-.3-3.5.4-8.1 2.8-10.8l1.2-1.4 1.4 1.1c3.6 2.9 6.5 6.8 7.1 11.4 4.3-1.3 9.3-1 13.1 1.2l1.5.9-.8 1.6c-3.2 6.2-9.9 8.2-16.4 7.8-9.8 24.3-31 35.8-56.8 35.8-13.3 0-25.5-5-32.5-16.8l-.1-.2-1-2.1c-2.4-5.2-3.1-10.9-2.6-16.6l.2-1.7h9.6V50.8h11.3V39.6h22.5V28.3h13.5v22.5z" /><path fill="#00AADA" d="M110.4 55.1c.8-5.9-3.6-10.5-6.4-12.7-3.1 3.6-3.6 13.2 1.3 17.2-2.8 2.4-8.5 4.7-14.5 4.7H18.6c-.6 6.2.5 11.9 3 16.8l.8 1.5c.5.9 1.1 1.7 1.7 2.6 3 .2 5.7.3 8.2.2 4.9-.1 8.9-.7 12-1.7.5-.2.9.1 1.1.5.2.5-.1.9-.5 1.1-.4.1-.8.3-1.3.4-2.4.7-5 1.1-8.3 1.3h-.6c-1.3.1-2.7.1-4.2.1-1.6 0-3.1 0-4.9-.1 6 6.8 15.4 10.8 27.2 10.8 25 0 46.2-11.1 55.5-35.9 6.7.7 13.1-1 16-6.7-4.5-2.7-10.5-1.8-13.9-.1z" /><path fill="#28B8EB" d="M110.4 55.1c.8-5.9-3.6-10.5-6.4-12.7-3.1 3.6-3.6 13.2 1.3 17.2-2.8 2.4-8.5 4.7-14.5 4.7h-68c-.3 9.5 3.2 16.7 9.5 21 4.9-.1 8.9-.7 12-1.7.5-.2.9.1 1.1.5.2.5-.1.9-.5 1.1-.4.1-.8.3-1.3.4-2.4.7-5.2 1.2-8.5 1.4l-.1-.1c8.5 4.4 20.8 4.3 35-1.1 15.8-6.1 30.6-17.7 40.9-30.9-.2.1-.4.1-.5.2z" /><path fill="#028BB8" d="M18.7 71.8c.4 3.3 1.4 6.4 2.9 9.3l.8 1.5c.5.9 1.1 1.7 1.7 2.6 3 .2 5.7.3 8.2.2 4.9-.1 8.9-.7 12-1.7.5-.2.9.1 1.1.5.2.5-.1.9-.5 1.1-.4.1-.8.3-1.3.4-2.4.7-5.2 1.2-8.5 1.4h-.4c-1.3.1-2.7.1-4.1.1-1.6 0-3.2 0-4.9-.1 6 6.8 15.5 10.8 27.3 10.8 21.4 0 40-8.1 50.8-26H18.7v-.1z" /><path fill="#019BC6" d="M23.5 71.8c1.3 5.8 4.3 10.4 8.8 13.5 4.9-.1 8.9-.7 12-1.7.5-.2.9.1 1.1.5.2.5-.1.9-.5 1.1-.4.1-.8.3-1.3.4-2.4.7-5.2 1.2-8.6 1.4 8.5 4.4 20.8 4.3 34.9-1.1 8.5-3.3 16.8-8.2 24.2-14.1H23.5z" /><path fill-rule="evenodd" clip-rule="evenodd" fill="#00ACD3" d="M28.4 52.7h9.8v9.8h-9.8v-9.8zm.8.8h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm3-12h9.8v9.8h-9.8v-9.8zm.9.8h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z" /><path fill-rule="evenodd" clip-rule="evenodd" fill="#23C2EE" d="M39.6 52.7h9.8v9.8h-9.8v-9.8zm.9.8h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z" /><path fill-rule="evenodd" clip-rule="evenodd" fill="#00ACD3" d="M50.9 52.7h9.8v9.8h-9.8v-9.8zm.8.8h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z" /><path fill-rule="evenodd" clip-rule="evenodd" fill="#23C2EE" d="M50.9 41.5h9.8v9.8h-9.8v-9.8zm.8.8h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm3.1 10.4H72v9.8h-9.8v-9.8zm.8.8h.8v8.1H63v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z" /><path fill-rule="evenodd" clip-rule="evenodd" fill="#00ACD3" d="M62.2 41.5H72v9.8h-9.8v-9.8zm.8.8h.8v8.1H63v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z" /><path fill-rule="evenodd" clip-rule="evenodd" fill="#23C2EE" d="M62.2 30.2H72V40h-9.8v-9.8zm.8.8h.8v8.1H63V31zm1.5 0h.8v8.1h-.8V31zm1.4 0h.8v8.1h-.8V31zm1.5 0h.8v8.1h-.8V31zm1.5 0h.8v8.1h-.8V31zm1.5 0h.8v8.1h-.8V31z" /><path fill-rule="evenodd" clip-rule="evenodd" fill="#00ACD3" d="M73.5 52.7h9.8v9.8h-9.8v-9.8zm.8.8h.8v8.1h-.8v-8.1zm1.4 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1zm1.5 0h.8v8.1h-.8v-8.1z" /><path fill-rule="evenodd" clip-rule="evenodd" fill="#D4EEF1" d="M48.8 78.3c1.5 0 2.7 1.2 2.7 2.7 0 1.5-1.2 2.7-2.7 2.7-1.5 0-2.7-1.2-2.7-2.7 0-1.5 1.2-2.7 2.7-2.7" /><path fill-rule="evenodd" clip-rule="evenodd" fill="#3A4D54" d="M48.8 79.1c.2 0 .5 0 .7.1-.2.1-.4.4-.4.7 0 .4.4.8.8.8.3 0 .6-.2.7-.4.1.2.1.5.1.7 0 1.1-.9 1.9-1.9 1.9-1.1 0-1.9-.9-1.9-1.9 0-1 .8-1.9 1.9-1.9M1.1 72.8h125.4c-2.7-.7-8.6-1.6-7.7-5.2-5 5.7-16.9 4-20 1.2-3.4 4.9-23 3-24.3-.8-4.2 5-17.3 5-21.5 0-1.4 3.8-21 5.7-24.3.8-3 2.8-15 4.5-20-1.2 1.1 3.5-4.9 4.5-7.6 5.2" /><path fill="#BFDBE0" d="M56 97.8c-6.7-3.2-10.3-7.5-12.4-12.2-2.5.7-5.5 1.2-8.9 1.4-1.3.1-2.7.1-4.1.1-1.7 0-3.4 0-5.2-.1 6 6 13.6 10.7 27.5 10.8H56z" /><path fill="#D4EEF1" d="M46.1 89.9c-.9-1.3-1.8-2.8-2.5-4.3-2.5.7-5.5 1.2-8.9 1.4 2.3 1.2 5.7 2.4 11.4 2.9z" /></svg></span>Docker</dt><dd>Imagens multi-stage que rodam sem root, com dependências travadas por hash, e docker compose com banco, migração, aplicação e proxy com TLS.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><defs><linearGradient id="bitbucket-bitbucket-original-a" gradientUnits="userSpaceOnUse" x1="28.593" y1="14.226" x2="16.672" y2="23.532" gradientTransform="scale(4)"><stop offset=".176" stop-color="#0052cc" /><stop offset="1" stop-color="#2684ff" /></linearGradient></defs><path d="M19.082 20c-1.918 0-3.355 1.758-3.039 3.516l12.95 79.289c.32 2.078 2.077 3.515 4.155 3.515h62.66c1.442 0 2.72-1.12 3.04-2.558l13.109-80.086c.316-1.918-1.121-3.516-3.039-3.516zM74.07 77.227H54.09l-5.278-28.293h30.215zm0 0" fill="#2684ff" /><path d="M107.64 48.934H78.868L74.07 77.227H54.09l-23.5 27.972s1.12.961 2.719.961h62.66c1.441 0 2.719-1.12 3.039-2.558zm0 0" fill="url(#bitbucket-bitbucket-original-a)" /></svg></span>Bitbucket Pipelines</dt><dd>Esteiras com lint, tipos, testes unitários e de integração, verificação de segurança com Bandit, pip-audit e gitleaks, e publicação.</dd></div><div><dt><span class="logo escuro" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#fff" d="M63.9316 0C39.994 0 19.1642 13.1447 8.1641 32.5762c8.5963-.018 25.3379-.0274 25.3379-.0274h.0039v-.0078c19.7886 0 20.523.0886 24.3886.25l2.3946.088c8.3375.278 18.585 1.1746 26.6484 7.2753 4.3769 3.3089 10.6958 10.6115 14.4629 15.8145 3.4826 4.8123 4.485 10.3442 2.1172 15.6445-2.1795 4.8712-6.868 7.7773-12.5469 7.7773H2.0859s.529 2.2429 1.3223 4.7188h121.33A63.7981 63.7981 0 0 0 128 64.0274C128.0012 28.6694 99.3164 0 63.9316 0zM33.4863 38.9668c-9.0846 0-18.9606.0232-28.5781.0488-1.245 3.3605-2.4447 6.6179-3.0293 9.2676h49.8203v6.4883H.5938A65.0891 65.0891 0 0 0 0 61.2168h97.2246c-.3395-.6633-.7959-1.2605-1.2558-1.8457-16.6213-21.4739-25.5615-19.6127-38.3516-20.1582-4.2643-.1754-7.1574-.2461-24.1309-.2461zM.0508 67.7128c.1025 1.7315.2628 3.4379.496 5.1231h90.4239c4.031 0 6.2867-2.2853 7.0195-5.123H.0508zM5.627 90.5392S20.6168 127.3462 63.9316 128c25.889 0 48.1338-15.375 58.2383-37.461H5.627z" /></svg></span>Railway</dt><dd>Publicação por Dockerfile com healthcheck, disparada pela esteira.</dd></div><div><dt><span class="logo" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#F34F29" d="M124.737 58.378L69.621 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.68 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 01-13.683 0 9.677 9.677 0 01-2.105-10.521L68.574 47.933l-.002 34.341a9.708 9.708 0 012.559 1.828c3.778 3.777 3.778 9.898 0 13.683-3.779 3.777-9.904 3.777-13.679 0-3.778-3.784-3.778-9.905 0-13.683a9.65 9.65 0 013.167-2.11V47.333a9.581 9.581 0 01-3.167-2.111c-2.862-2.86-3.551-7.06-2.083-10.576L41.056 20.333 3.264 58.123a8.133 8.133 0 000 11.5l55.117 55.114c3.174 3.174 8.32 3.174 11.499 0l54.858-54.858a8.135 8.135 0 00-.001-11.501z" /></svg></span>Git</dt><dd>Trabalho por branch e pull request com revisão, e worktrees para tocar mais de uma frente ao mesmo tempo.</dd></div></dl></div>
+      </div>
+    </section>
+    <section class="resposta" id="trajetoria">
+      <h2 class="pergunta" tabindex="-1"><span>Qual é a sua trajetória?</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <p data-b="t">Entrei na Akross em junho de 2025, como estagiário, enquanto curso Engenharia de Computação na PUC-Rio. Meu primeiro projeto foi o de agentes de IA que consultam documentos. Em 2026, o trabalho se distribuiu assim.</p>
+        <div class="tempo" data-b="v"><div class="cab"><span>2026, mês a mês</span><div class="meses" aria-hidden="true"><span>J<i>an</i></span><span>F<i>ev</i></span><span>M<i>ar</i></span><span>A<i>br</i></span><span>M<i>ai</i></span><span>J<i>un</i></span><span>J<i>ul</i></span><span>A<i>go</i></span><span>S<i>et</i></span><span>O<i>ut</i></span><span>N<i>ov</i></span><span>D<i>ez</i></span></div></div><ol class="linha"><li><div><span class="nome">Plataforma do RH, primeira versão</span><span class="quando">abril</span></div><div class="tr" aria-hidden="true"><i class="principal" style="--de:4;--n:1"></i></div></li><li><div><span class="nome">Obrigações regulatórias</span><span class="quando">maio a dezembro</span></div><div class="tr" aria-hidden="true"><i class="principal" style="--de:5;--n:8"></i></div></li><li><div><span class="nome">Métricas do uso de IA</span><span class="quando">julho a outubro</span></div><div class="tr" aria-hidden="true"><i style="--de:7;--n:4"></i></div></li><li><div><span class="nome">Memória para assistentes de IA</span><span class="quando">agosto a dezembro</span></div><div class="tr" aria-hidden="true"><i style="--de:8;--n:5"></i></div></li><li><div><span class="nome">Robô que atualiza o quadro do time</span><span class="quando">outubro e novembro</span></div><div class="tr" aria-hidden="true"><i style="--de:10;--n:2"></i></div></li><li><div><span class="nome">Medição e pagamento de prestadores</span><span class="quando">novembro e dezembro</span></div><div class="tr" aria-hidden="true"><i class="principal" style="--de:11;--n:2"></i></div></li><li><div><span class="nome">Perguntas e respostas sobre documentos</span><span class="quando">dezembro</span></div><div class="tr" aria-hidden="true"><i class="principal" style="--de:12;--n:1"></i></div></li><li><div><span class="nome">Gestão financeira que conversa com a IA</span><span class="quando">dezembro</span></div><div class="tr" aria-hidden="true"><i class="principal" style="--de:12;--n:1"></i></div></li></ol><p class="nota">Em preto, os projetos principais desta página.</p></div>
+      </div>
+    </section>
+    <section class="resposta" id="contato">
+      <h2 class="pergunta" tabindex="-1"><span>Como falo com você?</span></h2>
+      <div class="fala">
+        <p class="quem"><span class="rp" aria-hidden="true">RP</span>Rafael<button type="button" class="pular">Mostrar tudo</button></p>
+        <p class="forte" data-b="t">Pelo LinkedIn. Posso explicar qualquer um destes projetos em uma conversa.</p>
+        <p data-b="v"><a class="botao verde" href="https://www.linkedin.com/in/rafael-prates-76b1a4367/">Falar comigo no LinkedIn</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const d = document, $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const celular = matchMedia('(max-width: 46rem)');
+  const corpo = d.body, area = $('.area'), topo = $('.topo'), doca = $('.perguntas');
+  const respostas = $$('.resposta'), chips = $$('.chips .chip'), caixa = $('.digitado'), enviar = $('.enviar');
+  const dorme = ms => new Promise(r => setTimeout(r, ms));
+  const compositor = $('.compositor'), fila = $('.chips'), aviso = $('.aviso');
+  let vez = 0, escrita = 0, seguindo = true, alvo = null, rolando = false, partida = null, carregou = false;
+
+  // Leva um elemento do lugar onde estava até o lugar novo, em vez de fazê-lo saltar.
+  function voa(el, de, ms = 620) {
+    if (!de || !el.animate) return;
+    const ate = el.getBoundingClientRect();
+    el.animate([{ transform: `translate(${de.left - ate.left}px, ${de.top - ate.top}px)` }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.22, .8, .2, 1)' });
+  }
+
+  // Rolagem suave própria, para acompanhar a resposta sem trancos.
+  function quadro() {
+    if (alvo === null) { rolando = false; return; }
+    const falta = alvo - scrollY;
+    if (Math.abs(falta) < 1.5) { scrollTo(0, alvo); alvo = null; rolando = false; return; }
+    scrollTo(0, scrollY + falta * .16);
+    requestAnimationFrame(quadro);
+  }
+  function vaiPara(y) {
+    y = Math.max(0, Math.min(y, d.documentElement.scrollHeight - innerHeight));
+    if (parado || d.hidden) { scrollTo(0, y); return; }
+    alvo = y;
+    if (!rolando) { rolando = true; requestAnimationFrame(quadro); }
+  }
+  // Se a pessoa rolar por conta própria, a página para de acompanhar.
+  const solta = () => { seguindo = false; alvo = null; };
+  addEventListener('wheel', solta, { passive: true });
+  addEventListener('touchmove', solta, { passive: true });
+  addEventListener('keydown', e => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) solta(); });
+  // Mantém à vista o que acabou de aparecer, sem empurrar o começo dele para fora da tela.
+  function acompanha(el) {
+    // No celular a pergunta fica no topo e a pessoa lê no próprio ritmo.
+    if (!seguindo || celular.matches) return;
+    const r = el.getBoundingClientRect();
+    const sobra = Math.min(r.bottom - (innerHeight - doca.offsetHeight - 12), r.top - topo.offsetHeight - 12);
+    if (sobra > 0) vaiPara(scrollY + sobra);
+  }
+
+  // Divide o texto de um bloco em palavras, uma vez só, para poder mostrar uma de cada vez.
+  function palavras(bloco) {
+    if (bloco._w) return bloco._w;
+    const nos = [], anda = d.createTreeWalker(bloco, NodeFilter.SHOW_TEXT);
+    while (anda.nextNode()) if (anda.currentNode.nodeValue.trim()) nos.push(anda.currentNode);
+    bloco._w = [];
+    nos.forEach(no => {
+      const frag = d.createDocumentFragment();
+      no.nodeValue.split(/(\s+)/).forEach(parte => {
+        if (!parte.trim()) { frag.append(parte); return; }
+        const s = d.createElement('span'); s.className = 'w'; s.textContent = parte;
+        frag.append(s); bloco._w.push(s);
+      });
+      no.replaceWith(frag);
+    });
+    return bloco._w;
+  }
+
+  // Deixa a resposta inteira à vista, sem efeito.
+  function completa(sec) {
+    sec.classList.remove('tocando');
+    $$('.pensando', sec).forEach(p => p.remove());
+    $$('[data-b]', sec).forEach(b => {
+      b.classList.remove('espera', 'gerando', 'surge');
+      (b._w || []).forEach(s => s.classList.remove('o', 'cur'));
+    });
+  }
+  function para() {
+    ++vez;
+    respostas.forEach(completa);
+    corpo.classList.remove('respondendo');
+    enviar.disabled = true;
+  }
+
+  // Simula a resposta: pensa, escreve palavra por palavra e gera os blocos visuais.
+  async function toca(sec) {
+    const minha = ++vez, viva = () => minha === vez;
+    if (parado) return;
+    const blocos = $$('[data-b]', sec);
+    blocos.forEach(b => { b.classList.add('espera'); if (b.dataset.b === 't') palavras(b).forEach(s => s.classList.add('o')); });
+    // Resposta longa escreve mais palavras por vez, para não demorar.
+    const longa = blocos.reduce((n, b) => n + (b._w ? b._w.length : 0), 0) > 250 ? 2 : 1;
+    sec.classList.add('tocando');
+    corpo.classList.add('respondendo');
+    enviar.disabled = false;
+    const pensa = d.createElement('p');
+    pensa.className = 'pensando'; pensa.setAttribute('aria-hidden', 'true'); pensa.textContent = 'Pensando';
+    sec.querySelector('.quem').after(pensa);
+    await dorme(950);
+    if (!viva()) return;
+    pensa.remove();
+    for (const b of blocos) {
+      b.classList.remove('espera');
+      if (b.dataset.b === 't') {
+        const ws = b._w, passo = (ws.length > 70 ? 2 : 1) * longa;
+        for (let i = 0; i < ws.length; i += passo) {
+          for (let k = i; k < i + passo && k < ws.length; k++) ws[k].classList.remove('o');
+          if (i) ws[i - passo].classList.remove('cur');
+          const ultima = ws[Math.min(i + passo - 1, ws.length - 1)];
+          ultima.classList.add('cur');
+          acompanha(ultima);
+          await dorme(30);
+          if (!viva()) return;
+        }
+        ws.forEach(s => s.classList.remove('cur'));
+        await dorme(110);
+      } else {
+        b.classList.add('gerando');
+        acompanha(b);
+        await dorme(460);
+        if (!viva()) return;
+        b.classList.remove('gerando');
+        b.classList.add('surge');
+        await dorme(220);
+      }
+      if (!viva()) return;
+    }
+    sec.classList.remove('tocando');
+    corpo.classList.remove('respondendo');
+    enviar.disabled = true;
+  }
+
+  // Escreve a pergunta escolhida na caixa de mensagem e envia.
+  async function compoe(texto) {
+    const minha = ++escrita;
+    para();
+    if (parado) return true;
+    corpo.classList.remove('enviando');
+    corpo.classList.add('escrevendo');
+    // Na primeira pergunta, o texto de abertura sai de cena enquanto ela é escrita.
+    if (!corpo.classList.contains('conversa')) corpo.classList.add('saindo');
+    const porVez = Math.max(1, Math.ceil(texto.length / 24));
+    for (let i = porVez; i < texto.length + porVez; i += porVez) {
+      caixa.textContent = texto.slice(0, i);
+      await dorme(17);
+      if (minha !== escrita) return false;
+    }
+    await dorme(150);
+    if (minha !== escrita) return false;
+    corpo.classList.add('enviando');
+    await dorme(120);
+    if (minha !== escrita) return false;
+    partida = caixa.getBoundingClientRect();
+    caixa.textContent = '';
+    corpo.classList.remove('escrevendo', 'enviando');
+    return true;
+  }
+
+  // Põe a pergunta no fim da conversa e começa a resposta.
+  function mostra() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const sec = respostas.find(r => r.id === id);
+    const emConversa = corpo.classList.contains('conversa');
+    const anima = carregou && !parado && !d.hidden, saida = partida;
+    partida = null; carregou = true;
+    // Onde a caixa e as perguntas estão agora, para levá-las ao rodapé na primeira pergunta.
+    const antes = anima && !emConversa && sec ? [compositor, fila, aviso].map(el => el.getBoundingClientRect()) : null;
+    corpo.classList.remove('saindo');
+    para();
+    respostas.forEach(r => r.classList.remove('atual', 'nova'));
+    if (!sec) {
+      corpo.classList.remove('conversa');
+      respostas.forEach(r => { r.hidden = true; });
+      chips.forEach(c => c.removeAttribute('aria-current'));
+      alvo = null; scrollTo(0, 0);
+      return;
+    }
+    if (!emConversa) { respostas.forEach(r => { r.hidden = true; }); alvo = null; scrollTo(0, 0); }
+    corpo.classList.add('conversa');
+    area.append(sec);
+    sec.hidden = false;
+    sec.classList.add('atual');
+    if (!parado) { sec.classList.add('nova'); setTimeout(() => sec.classList.remove('nova'), 900); }
+    const raiz = '#' + id.split('/')[0];
+    chips.forEach(c => c.getAttribute('href') === raiz ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'));
+    // Na faixa que desliza, traz a pergunta atual para o meio.
+    const ativa = $('.chip[aria-current]', fila);
+    if (ativa) fila.scrollTo({ left: ativa.offsetLeft - (fila.clientWidth - ativa.offsetWidth) / 2, behavior: parado ? 'auto' : 'smooth' });
+    seguindo = true;
+    if (antes) [compositor, fila, aviso].forEach((el, i) => voa(el, antes[i]));
+    // A pergunta sai da caixa de mensagem e voa até o lugar dela na conversa.
+    if (anima) voa(sec.querySelector('.pergunta span'), saida);
+    const destino = sec.getBoundingClientRect().top + scrollY - topo.offsetHeight + 6;
+    if (emConversa) vaiPara(destino);
+    sec.querySelector('.pergunta').focus({ preventScroll: true });
+    toca(sec);
+  }
+  addEventListener('hashchange', mostra);
+  addEventListener('beforeprint', para);
+
+  d.addEventListener('click', async e => {
+    if (e.target.closest('.pular') || (e.target.closest('.enviar') && corpo.classList.contains('respondendo'))) { para(); return; }
+    if (e.target.closest('.compositor')) {
+      // A caixa não aceita texto livre: chama a atenção para as perguntas.
+      const c = $('.chips'); c.classList.remove('chama'); void c.offsetWidth; c.classList.add('chama');
+      return;
+    }
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const destino = a.getAttribute('href'), sec = respostas.find(r => '#' + r.id === destino);
+    if (!sec) return;
+    e.preventDefault();
+    if (!(await compoe(sec.querySelector('.pergunta span').textContent))) return;
+    // Em alguns navegadores, abrir o arquivo direto do disco não deixa gravar o histórico.
+    try { if (location.hash !== destino) history.pushState(null, '', destino); } catch { location.hash = destino; return; }
+    mostra();
+  });
+
+
+  mostra();
+})();
+</script>
+</body>
+</html>
